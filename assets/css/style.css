@@ -58,9 +58,9 @@ h1{font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-2px;margin:22
 .float-card svg{width:100%;height:auto}
 .float-card b{font-size:15px}
 .float-card small{opacity:.85;font-size:12px}
-.float-card:nth-child(1){width:240px;left:2%;top:0;z-index:2;background:linear-gradient(145deg,var(--c1),var(--c2))}
-.float-card:nth-child(2){width:220px;right:0;top:20%;z-index:1;background:linear-gradient(145deg,var(--c1),var(--c2));animation-delay:-2s}
-.float-card:nth-child(3){width:220px;left:12%;bottom:0;z-index:3;background:linear-gradient(145deg,var(--c1),var(--c2));animation-delay:-4s}
+.float-card:nth-child(1){width:240px;left:8%;top:0;z-index:2;background:linear-gradient(145deg,var(--c1),var(--c2))}
+.float-card:nth-child(2){width:220px;right:0;top:24%;z-index:1;background:linear-gradient(145deg,var(--c1),var(--c2));animation-delay:-2s}
+.float-card:nth-child(3){width:220px;left:0;bottom:0;z-index:3;background:linear-gradient(145deg,var(--c1),var(--c2));animation-delay:-4s}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
 
 /* ---------- sections ---------- */
@@ -200,7 +200,7 @@ body.edit-mode .edit-banner{display:flex}
 
 /* ---------- real photos ---------- */
 .art img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;filter:saturate(1.05)}
-.pcard .art:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--c1) 55%,transparent)),linear-gradient(90deg,color-mix(in srgb,var(--c2) 22%,transparent),transparent 60%);pointer-events:none}
+.pcard .art:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--c1) 40%,transparent)),linear-gradient(90deg,color-mix(in srgb,var(--c2) 14%,transparent),transparent 60%);pointer-events:none}
 .pcard .art:before{z-index:1;background:none}
 .pcard .art .badge,.pcard .art .edit-fab,.pcard .art .app-icon{z-index:3}
 .pcard:hover .art img.photo{transform:scale(1.05)}
