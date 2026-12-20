@@ -26,7 +26,7 @@ jobs:
         with:
           ref: main
       - name: Install icon tools
-        run: pip install --quiet pillow icoextract
+        run: pip install --quiet pillow icoextract pyaxmlparser
       - name: Update version manifest
         env:
           GH_TOKEN: ${{ github.token }}

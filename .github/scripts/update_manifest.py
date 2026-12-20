@@ -29,8 +29,8 @@ if not ver:
     for text in [rel.get("name") or ""] + [a["name"] for a in assets]:
         if (v := VER.search(text)):
             ver = v.group(0); break
-if not ver or not assets:
-    print("No version or no installer file found; skipping"); sys.exit(0)
+if not assets:
+    print("No installer file found; skipping"); sys.exit(0)
 
 def rank(a):
     n = a["name"].lower()
@@ -92,8 +92,19 @@ for a in assets:
     with tempfile.NamedTemporaryFile(delete=False) as tmp, urllib.request.urlopen(a["browser_download_url"]) as r:
         while chunk := r.read(1 << 20):
             h.update(chunk); size += len(chunk); tmp.write(chunk)
-    try_icon(tmp.name, a["name"]); os.unlink(tmp.name)
+    try_icon(tmp.name, a["name"])
+    if not ver and a["name"].lower().endswith(".apk"):
+        try:
+            from pyaxmlparser import APK
+            ver = APK(tmp.name).version_name
+        except Exception as e:
+            print(f"Could not read APK version: {e}")
+    os.unlink(tmp.name)
     files.append({"name": a["name"], "url": a["browser_download_url"], "size": f"{size / 1048576:.1f} MB", "sha256": h.hexdigest()})
+
+if not ver:
+    ver = (rel.get("published_at") or rel.get("created_at") or "")[:10].replace("-", ".") or "1.0"
+    print(f"No version in tag/title/file; using date {ver}")
 
 path = f"updates/{pid}.json"
 old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
