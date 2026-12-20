@@ -102,7 +102,7 @@ const colorVars = p => `--c1:${esc(p.color1 || "#6366f1")};--c2:${esc(p.color2 |
 const iconHtml = (p, cls = "app-icon") => p.image && safeUrl(p.image)
   ? `<img class="${cls}" src="${esc(safeUrl(p.image))}" alt="">`
   : `<div class="${cls} fallback">${({ finance: "💰", inventory: "📦", restaurant: "🍜" })[p.kind] || "🧩"}</div>`;
-const isReleased = p => p.status === "released" && safeUrl(p.downloadUrl);
+const isReleased = p => !!safeUrl(p.downloadUrl);
 const fileName = p => (safeUrl(p.downloadUrl).split("/").pop() || "").split("?")[0];
 const dlBtn = (p, cls = "dl") => isReleased(p)
   ? `<a class="${cls}" href="${esc(safeUrl(p.downloadUrl))}" download="${esc(fileName(p))}" data-stop>⬇ ${t("download")}</a>`
@@ -172,6 +172,7 @@ function openDetail(id) {
       <div>${t("platform")}<b>${esc(p.platform || "—")}</b></div><div>${t("version")}<b>${esc(p.version || "—")}</b></div>
       <div>${t("size")}<b>${esc(p.size || "—")}</b></div><div>${t("requirements")}<b>${esc(p.requirements || "—")}</b></div>
     </div>
+    ${(p.files || []).length > 1 ? `<div class="files"><h4>${t("allFiles")}</h4>${p.files.map(f => `<div class="file"><span><b>${esc(f.name)}</b><small>${esc(f.size || "")}</small></span><a class="dl" href="${esc(safeUrl(f.url))}">⬇ ${t("download")}</a><code>SHA-256 ${esc(f.sha256 || "")}</code></div>`).join("")}</div>` : ""}
     ${p.sha256 ? `<div class="hash"><b>${t("sha")}</b><br>${esc(p.sha256)}</div>` : ""}
     ${(p.history || []).length ? `<div class="changelog"><h4>${t("changelog")}</h4>${p.history.slice(0, 8).map(h => `<div class="ver"><b>v${esc(h.version)}</b><span>${esc((h.date || "").slice(0, 10))}</span>${h.url ? `<a href="${esc(safeUrl(h.url))}">${t("download")}</a>` : ""}<p>${esc(h.notes || "")}</p></div>`).join("")}</div>` : ""}`;
   openModal("#detailModal");
@@ -411,7 +412,7 @@ async function loadUpdates() {
       const r = await fetch(`updates/${encodeURIComponent(p.id)}.json`, { cache: "no-cache" });
       if (!r.ok) return;
       const u = await r.json(); if (!u.version || !u.url) return;
-      Object.assign(p, { version: u.version, downloadUrl: u.url, status: "released", releaseDate: u.date || "", history: u.history || [] });
+      Object.assign(p, { version: u.version, downloadUrl: u.url, status: "released", releaseDate: u.date || "", history: u.history || [], files: u.files || [] });
       if (u.size) p.size = u.size;
       if (u.sha256) p.sha256 = u.sha256;
     } catch (e) {}

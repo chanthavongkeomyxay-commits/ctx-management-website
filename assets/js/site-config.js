@@ -67,8 +67,8 @@ window.SITE_CONFIG = {
       "downloadUrl": "",
       "sha256": "",
       "requirements": "Windows 10 / 11",
-      "name": { "zh": "商品与库存管理", "en": "Product & Inventory", "th": "จัดการสินค้าและสต็อก", "lo": "ຈັດການສິນຄ້າ ແລະສະຕັອກ" },
-      "category": { "zh": "零售 / 商店管理", "en": "Retail / Store", "th": "ค้าปลีก / ร้านค้า", "lo": "ຂາຍຍ່ອຍ / ຮ້ານຄ້າ" },
+      "name": { "zh": "MANGKHANG", "en": "MANGKHANG", "th": "MANGKHANG", "lo": "MANGKHANG" },
+      "category": { "zh": "商品与库存管理", "en": "Product & Inventory", "th": "จัดการสินค้าและสต็อก", "lo": "ຈັດການສິນຄ້າ ແລະສະຕັອກ" },
       "tagline": {
         "zh": "每一件商品，都清清楚楚。",
         "en": "Every item, always accounted for.",
