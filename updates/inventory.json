@@ -1,0 +1,48 @@
+{
+  "id": "inventory",
+  "releaseName": "MANGKHANG-4.8.2",
+  "version": "4.8.2",
+  "url": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/inventory-v/MANGKHANG-4.8.2-win-x64.zip",
+  "size": "109.9 MB",
+  "sha256": "f6e21151f7072fc938ffa6ec289f7aff8d1c894025770451dcdff29b8df107c6",
+  "files": [
+    {
+      "name": "MANGKHANG-4.8.2-win-x64.zip",
+      "url": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/inventory-v/MANGKHANG-4.8.2-win-x64.zip",
+      "size": "109.9 MB",
+      "sha256": "f6e21151f7072fc938ffa6ec289f7aff8d1c894025770451dcdff29b8df107c6"
+    },
+    {
+      "name": "MANGKHANG-4.8.2-win-arm64.zip",
+      "url": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/inventory-v/MANGKHANG-4.8.2-win-arm64.zip",
+      "size": "111.5 MB",
+      "sha256": "67de0bad26ab5b84aaa5077aa1358cbe3d109aac054b92c1d152f85d1c009c01"
+    }
+  ],
+  "date": "2026-12-20T08:58:21Z",
+  "notes": "",
+  "history": [
+    {
+      "version": "4.8.2",
+      "url": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/inventory-v/MANGKHANG-4.8.2-win-x64.zip",
+      "size": "109.9 MB",
+      "sha256": "f6e21151f7072fc938ffa6ec289f7aff8d1c894025770451dcdff29b8df107c6",
+      "files": [
+        {
+          "name": "MANGKHANG-4.8.2-win-x64.zip",
+          "url": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/inventory-v/MANGKHANG-4.8.2-win-x64.zip",
+          "size": "109.9 MB",
+          "sha256": "f6e21151f7072fc938ffa6ec289f7aff8d1c894025770451dcdff29b8df107c6"
+        },
+        {
+          "name": "MANGKHANG-4.8.2-win-arm64.zip",
+          "url": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/inventory-v/MANGKHANG-4.8.2-win-arm64.zip",
+          "size": "111.5 MB",
+          "sha256": "67de0bad26ab5b84aaa5077aa1358cbe3d109aac054b92c1d152f85d1c009c01"
+        }
+      ],
+      "date": "2026-12-20T08:58:21Z",
+      "notes": ""
+    }
+  ]
+}
