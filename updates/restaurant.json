@@ -1,0 +1,37 @@
+{
+  "id": "restaurant",
+  "releaseName": "MANGKHANG RESTAURANT v",
+  "version": "0.9.0",
+  "url": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/restaurant-v/mangkhang-food.apk",
+  "size": "0.9 MB",
+  "sha256": "65fc3672fa714ff5aceb216430a827edd7ac2359ba0846a1c485854792d09a55",
+  "files": [
+    {
+      "name": "mangkhang-food.apk",
+      "url": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/restaurant-v/mangkhang-food.apk",
+      "size": "0.9 MB",
+      "sha256": "65fc3672fa714ff5aceb216430a827edd7ac2359ba0846a1c485854792d09a55"
+    }
+  ],
+  "date": "2026-12-20T10:30:30Z",
+  "notes": "",
+  "icon": "updates/icons/restaurant.png",
+  "history": [
+    {
+      "version": "0.9.0",
+      "url": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/restaurant-v/mangkhang-food.apk",
+      "size": "0.9 MB",
+      "sha256": "65fc3672fa714ff5aceb216430a827edd7ac2359ba0846a1c485854792d09a55",
+      "files": [
+        {
+          "name": "mangkhang-food.apk",
+          "url": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/restaurant-v/mangkhang-food.apk",
+          "size": "0.9 MB",
+          "sha256": "65fc3672fa714ff5aceb216430a827edd7ac2359ba0846a1c485854792d09a55"
+        }
+      ],
+      "date": "2026-12-20T10:30:30Z",
+      "notes": ""
+    }
+  ]
+}
