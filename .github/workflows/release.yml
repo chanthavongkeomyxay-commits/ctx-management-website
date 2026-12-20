@@ -25,6 +25,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Install icon tools
+        run: pip install --quiet pillow icoextract
       - name: Update version manifest
         env:
           GH_TOKEN: ${{ github.token }}

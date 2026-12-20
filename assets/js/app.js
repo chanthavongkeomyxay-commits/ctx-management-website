@@ -415,6 +415,7 @@ async function loadUpdates() {
       Object.assign(p, { version: u.version, downloadUrl: u.url, status: "released", releaseDate: u.date || "", history: u.history || [], files: u.files || [] });
       if (u.size) p.size = u.size;
       if (u.sha256) p.sha256 = u.sha256;
+      if (u.icon) p.image = u.icon;
     } catch (e) {}
   }));
   renderAll();
