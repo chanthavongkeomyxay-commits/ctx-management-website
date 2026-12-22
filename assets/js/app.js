@@ -7,6 +7,20 @@ const LANGS = ["zh", "en", "th", "lo"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = u => { u = String(u || "").trim(); return /^(https?:|data:image\/|[\w./-])/i.test(u) && !/^javascript:/i.test(u) ? u : ""; };
 const clone = o => JSON.parse(JSON.stringify(o));
+const md = txt => {
+  const inl = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  let out = "", inList = false;
+  for (const raw of String(txt || "").split(/\r?\n/)) {
+    const line = raw.trim();
+    const li = line.match(/^[-*]\s+(.*)/);
+    if (li) { if (!inList) { out += "<ul>"; inList = true; } out += `<li>${inl(li[1])}</li>`; continue; }
+    if (inList) { out += "</ul>"; inList = false; }
+    if (!line) continue;
+    const h = line.match(/^(#{1,3})\s+(.*)/);
+    out += h ? `<h${h[1].length + 3}>${inl(h[2])}</h${h[1].length + 3}>` : `<p>${inl(line)}</p>`;
+  }
+  return out + (inList ? "</ul>" : "");
+};
 
 /* ---------------- state ---------------- */
 const published = clone(window.SITE_CONFIG);
@@ -174,7 +188,8 @@ function openDetail(id) {
     </div>
     ${(p.files || []).length > 1 ? `<div class="files"><h4>${t("allFiles")}</h4>${p.files.map(f => `<div class="file"><span><b>${esc(f.name)}</b><small>${esc(f.size || "")}</small></span><a class="dl" href="${esc(safeUrl(f.url))}">⬇ ${t("download")}</a><code>SHA-256 ${esc(f.sha256 || "")}</code></div>`).join("")}</div>` : ""}
     ${p.sha256 ? `<div class="hash"><b>${t("sha")}</b><br>${esc(p.sha256)}</div>` : ""}
-    ${(p.history || []).length ? `<div class="changelog"><h4>${t("changelog")}</h4>${p.history.slice(0, 8).map(h => `<div class="ver"><b>v${esc(h.version)}</b><span>${esc((h.date || "").slice(0, 10))}</span>${h.url ? `<a href="${esc(safeUrl(h.url))}">${t("download")}</a>` : ""}<p>${esc(h.notes || "")}</p></div>`).join("")}</div>` : ""}`;
+    ${(p.history || [])[0]?.notes ? `<div class="whatsnew"><h4>✨ ${t("whatsNew")} · v${esc(p.history[0].version)}</h4><div class="mdbody">${md(p.history[0].notes)}</div></div>` : ""}
+    ${(p.history || []).length > 1 ? `<div class="changelog"><h4>${t("changelog")}</h4>${p.history.slice(1, 9).map(h => `<div class="ver"><b>v${esc(h.version)}</b><span>${esc((h.date || "").slice(0, 10))}</span>${h.url ? `<a href="${esc(safeUrl(h.url))}">${t("download")}</a>` : ""}<div class="mdbody">${md(h.notes)}</div></div>`).join("")}</div>` : ""}`;
   openModal("#detailModal");
 }
 

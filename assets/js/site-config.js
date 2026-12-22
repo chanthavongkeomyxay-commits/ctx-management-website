@@ -26,31 +26,81 @@ window.SITE_CONFIG = {
       "color1": "#10b981",
       "color2": "#06b6d4",
       "platform": "Android",
-      "version": "2.7",
-      "size": "4.1 MB",
+      "version": "3.4",
+      "size": "4.0 MB",
       "status": "released",
-      "downloadUrl": "downloads/my-money-reset-2.7.apk",
-      "sha256": "ae6379e8933209707653eac482085bf26bb245ddabe47eace4c7aca0a07aac56",
-      "requirements": "Android 7.0+",
-      "name": { "zh": "My Money Reset", "en": "My Money Reset", "th": "My Money Reset", "lo": "My Money Reset" },
-      "category": { "zh": "私人财务管理", "en": "Personal finance", "th": "การเงินส่วนบุคคล", "lo": "ການເງິນສ່ວນຕົວ" },
+      "downloadUrl": "downloads/my-money-reset-3.4.apk",
+      "sha256": "efe8e355b949f1aa21bbdb3e7c9fde39db83c0e3a61dddf5ea13cb806c7153a5",
+      "requirements": "Android 6.0+",
+      "name": {
+        "zh": "My Money Reset",
+        "en": "My Money Reset",
+        "th": "My Money Reset",
+        "lo": "My Money Reset"
+      },
+      "category": {
+        "zh": "私人财务管理",
+        "en": "Personal finance",
+        "th": "การเงินส่วนบุคคล",
+        "lo": "ການເງິນສ່ວນຕົວ"
+      },
       "tagline": {
-        "zh": "重新掌控你的每一分钱。",
-        "en": "Take back control of every coin.",
-        "th": "ควบคุมเงินทุกบาทของคุณอีกครั้ง",
-        "lo": "ຄວບຄຸມເງິນທຸກກີບຂອງທ່ານອີກຄັ້ງ"
+        "zh": "3.4 全新面貌，比以前更好用。",
+        "en": "Version 3.4: a fresh look, easier than ever.",
+        "th": "3.4 โฉมใหม่ ใช้ง่ายกว่าเดิม",
+        "lo": "3.4 ໂສມໃໝ່ ໃຊ້ງ່າຍກວ່າເກົ່າ"
       },
       "description": {
-        "zh": "记录收入与支出、设定预算和储蓄目标、按工资自动分配资金，用图表和报表看清钱的去向。还内置独立的商店模式，个人与店铺数据互不干扰。",
-        "en": "Track income and spending, set budgets and savings goals, split your salary automatically and see where money goes with charts and reports. A built-in store mode keeps shop data separate from personal data.",
-        "th": "บันทึกรายรับรายจ่าย ตั้งงบประมาณและเป้าหมายการออม แบ่งเงินเดือนอัตโนมัติ และดูการใช้เงินผ่านกราฟและรายงาน พร้อมโหมดร้านค้าที่แยกข้อมูลร้านออกจากข้อมูลส่วนตัว",
-        "lo": "ບັນທຶກລາຍຮັບລາຍຈ່າຍ ຕັ້ງງົບປະມານ ແລະເປົ້າໝາຍການອອມ ແບ່ງເງິນເດືອນອັດຕະໂນມັດ ແລະເບິ່ງການໃຊ້ເງິນຜ່ານກຣາຟ ແລະລາຍງານ ພ້ອມໂໝດຮ້ານຄ້າທີ່ແຍກຂໍ້ມູນຮ້ານອອກຈາກຂໍ້ມູນສ່ວນຕົວ"
+        "th": "ปรับปรุงครั้งใหญ่จากเวอร์ชัน 2.7 ทั้งหน้าตา ความลื่นไหล และการดูแลข้อมูลของคุณ จัดการเงินส่วนตัวและร้านค้าได้ในแอปเดียว พร้อมกระเป๋าเงินแบบบัตรเครดิต เข้าสู่ระบบด้วย Google และซิงค์ข้อมูลขึ้นคลาวด์",
+        "zh": "相比 2.7 版全面升级：界面、流畅度和数据保护都更好。个人财务和店铺在一个 App 里管理，新增信用卡样式钱包、Google 一键登录和云端同步。",
+        "en": "A major upgrade from 2.7: new design, smoother feel and better care for your data. Manage personal money and your shop in one app, with credit-card style wallets, Google sign-in and cloud sync.",
+        "lo": "ປັບປຸງຄັ້ງໃຫຍ່ຈາກລຸ້ນ 2.7 ທັງໜ້າຕາ ຄວາມລື່ນໄຫຼ ແລະການດູແລຂໍ້ມູນຂອງທ່ານ ຈັດການເງິນສ່ວນຕົວ ແລະຮ້ານຄ້າໄດ້ໃນແອັບດຽວ ພ້ອມກະເປົາເງິນແບບບັດເຄຣດິດ ເຂົ້າລະບົບດ້ວຍ Google ແລະຊິງຂໍ້ມູນຂຶ້ນຄລາວ"
       },
       "features": {
-        "zh": ["收支记录与分类", "预算与储蓄目标", "工资自动分配", "图表分析与报表", "LAK / THB 汇率换算", "独立商店模式"],
-        "en": ["Income & expense tracking", "Budgets & savings goals", "Salary split", "Charts, analysis & reports", "LAK / THB exchange rates", "Separate store mode"],
-        "th": ["บันทึกรายรับรายจ่าย", "งบประมาณและเป้าหมายการออม", "แบ่งเงินเดือน", "กราฟ วิเคราะห์ และรายงาน", "อัตราแลกเปลี่ยน LAK / THB", "โหมดร้านค้าแยกข้อมูล"],
-        "lo": ["ບັນທຶກລາຍຮັບລາຍຈ່າຍ", "ງົບປະມານ ແລະເປົ້າໝາຍການອອມ", "ແບ່ງເງິນເດືອນ", "ກຣາຟ ວິເຄາະ ແລະລາຍງານ", "ອັດຕາແລກປ່ຽນ LAK / THB", "ໂໝດຮ້ານຄ້າແຍກຂໍ້ມູນ"]
+        "th": [
+          "กระเป๋าเงินแบบบัตรเครดิต",
+          "เข้าสู่ระบบด้วย Google",
+          "ซิงค์คลาวด์หลายเครื่อง",
+          "ฝาก-ถอนเป้าหมายการออม",
+          "สลับโหมดร้านค้าในปุ่มเดียว",
+          "ใช้งานได้แม้ไม่มีเน็ต",
+          "รายงานหลายสกุลเงิน",
+          "กู้รหัส PIN ได้",
+          "รองรับ 4 ภาษา"
+        ],
+        "zh": [
+          "信用卡样式钱包",
+          "Google 一键登录",
+          "多设备云端同步",
+          "储蓄目标存取款",
+          "一键切换店铺模式",
+          "无网络也能使用",
+          "多币种报表",
+          "忘记 PIN 可找回",
+          "支持 4 种语言"
+        ],
+        "en": [
+          "Credit-card style wallets",
+          "Google sign-in",
+          "Cloud sync across devices",
+          "Savings goals: deposit & withdraw",
+          "One-tap store mode",
+          "Works offline",
+          "Multi-currency reports",
+          "PIN recovery",
+          "4 languages"
+        ],
+        "lo": [
+          "ກະເປົາເງິນແບບບັດເຄຣດິດ",
+          "ເຂົ້າລະບົບດ້ວຍ Google",
+          "ຊິງຄລາວຫຼາຍເຄື່ອງ",
+          "ຝາກ-ຖອນເປົ້າໝາຍການອອມ",
+          "ສະຫຼັບໂໝດຮ້ານຄ້າປຸ່ມດຽວ",
+          "ໃຊ້ໄດ້ເຖິງບໍ່ມີເນັດ",
+          "ລາຍງານຫຼາຍສະກຸນເງິນ",
+          "ກູ້ລະຫັດ PIN ໄດ້",
+          "ຮອງຮັບ 4 ພາສາ"
+        ]
       }
     },
     {
@@ -67,8 +117,18 @@ window.SITE_CONFIG = {
       "downloadUrl": "",
       "sha256": "",
       "requirements": "Windows 10 / 11",
-      "name": { "zh": "MANGKHANG", "en": "MANGKHANG", "th": "MANGKHANG", "lo": "MANGKHANG" },
-      "category": { "zh": "商品与库存管理", "en": "Product & Inventory", "th": "จัดการสินค้าและสต็อก", "lo": "ຈັດການສິນຄ້າ ແລະສະຕັອກ" },
+      "name": {
+        "zh": "MANGKHANG",
+        "en": "MANGKHANG",
+        "th": "MANGKHANG",
+        "lo": "MANGKHANG"
+      },
+      "category": {
+        "zh": "商品与库存管理",
+        "en": "Product & Inventory",
+        "th": "จัดการสินค้าและสต็อก",
+        "lo": "ຈັດການສິນຄ້າ ແລະສະຕັອກ"
+      },
       "tagline": {
         "zh": "每一件商品，都清清楚楚。",
         "en": "Every item, always accounted for.",
@@ -82,10 +142,38 @@ window.SITE_CONFIG = {
         "lo": "ຈັດການຂໍ້ມູນສິນຄ້າ ຈຳນວນຄົງເຫຼືອ ການຮັບເຂົ້າ-ຈ່າຍອອກ ການຂາຍໜ້າຮ້ານ ແລະໂປຣໂມຊັນ ພ້ອມແຈ້ງເຕືອນສິນຄ້າໃກ້ໝົດ"
       },
       "features": {
-        "zh": ["商品资料与条码", "进货 / 出货记录", "库存不足提醒", "柜台销售", "促销活动", "销售报表"],
-        "en": ["Products & barcodes", "Stock in / out", "Low-stock alerts", "Counter sales", "Promotions", "Sales reports"],
-        "th": ["ข้อมูลสินค้าและบาร์โค้ด", "รับเข้า / จ่ายออก", "แจ้งเตือนสต็อกต่ำ", "ขายหน้าร้าน", "โปรโมชัน", "รายงานการขาย"],
-        "lo": ["ຂໍ້ມູນສິນຄ້າ ແລະບາໂຄດ", "ຮັບເຂົ້າ / ຈ່າຍອອກ", "ແຈ້ງເຕືອນສະຕັອກຕ່ຳ", "ຂາຍໜ້າຮ້ານ", "ໂປຣໂມຊັນ", "ລາຍງານການຂາຍ"]
+        "zh": [
+          "商品资料与条码",
+          "进货 / 出货记录",
+          "库存不足提醒",
+          "柜台销售",
+          "促销活动",
+          "销售报表"
+        ],
+        "en": [
+          "Products & barcodes",
+          "Stock in / out",
+          "Low-stock alerts",
+          "Counter sales",
+          "Promotions",
+          "Sales reports"
+        ],
+        "th": [
+          "ข้อมูลสินค้าและบาร์โค้ด",
+          "รับเข้า / จ่ายออก",
+          "แจ้งเตือนสต็อกต่ำ",
+          "ขายหน้าร้าน",
+          "โปรโมชัน",
+          "รายงานการขาย"
+        ],
+        "lo": [
+          "ຂໍ້ມູນສິນຄ້າ ແລະບາໂຄດ",
+          "ຮັບເຂົ້າ / ຈ່າຍອອກ",
+          "ແຈ້ງເຕືອນສະຕັອກຕ່ຳ",
+          "ຂາຍໜ້າຮ້ານ",
+          "ໂປຣໂມຊັນ",
+          "ລາຍງານການຂາຍ"
+        ]
       }
     },
     {
@@ -102,8 +190,18 @@ window.SITE_CONFIG = {
       "downloadUrl": "",
       "sha256": "",
       "requirements": "Android 7.0+",
-      "name": { "zh": "MANGKHANG RESTAURANT", "en": "MANGKHANG RESTAURANT", "th": "MANGKHANG RESTAURANT", "lo": "MANGKHANG RESTAURANT" },
-      "category": { "zh": "饭店管理与点菜", "en": "Restaurant & Ordering", "th": "จัดการร้านอาหารและสั่งอาหาร", "lo": "ຈັດການຮ້ານອາຫານ ແລະສັ່ງອາຫານ" },
+      "name": {
+        "zh": "MANGKHANG RESTAURANT",
+        "en": "MANGKHANG RESTAURANT",
+        "th": "MANGKHANG RESTAURANT",
+        "lo": "MANGKHANG RESTAURANT"
+      },
+      "category": {
+        "zh": "饭店管理与点菜",
+        "en": "Restaurant & Ordering",
+        "th": "จัดการร้านอาหารและสั่งอาหาร",
+        "lo": "ຈັດການຮ້ານອາຫານ ແລະສັ່ງອາຫານ"
+      },
       "tagline": {
         "zh": "从点菜到结账，一气呵成。",
         "en": "From order to checkout, in one flow.",
@@ -117,10 +215,38 @@ window.SITE_CONFIG = {
         "lo": "ຈັດການເມນູ ໂຕະ ການສັ່ງອາຫານ ໃບສັ່ງຄົວ ແລະການຊຳລະເງິນ ໃຫ້ໜ້າຮ້ານ ແລະຄົວເຮັດວຽກສອດຄ່ອງກັນ"
       },
       "features": {
-        "zh": ["菜单与分类", "桌位管理", "快速点菜", "厨房出单", "结账与收据", "营业报表"],
-        "en": ["Menus & categories", "Table management", "Fast ordering", "Kitchen tickets", "Checkout & receipts", "Daily reports"],
-        "th": ["เมนูและหมวดหมู่", "จัดการโต๊ะ", "สั่งอาหารรวดเร็ว", "ใบสั่งครัว", "ชำระเงินและใบเสร็จ", "รายงานประจำวัน"],
-        "lo": ["ເມນູ ແລະໝວດໝູ່", "ຈັດການໂຕະ", "ສັ່ງອາຫານໄວ", "ໃບສັ່ງຄົວ", "ຊຳລະເງິນ ແລະໃບບິນ", "ລາຍງານປະຈຳວັນ"]
+        "zh": [
+          "菜单与分类",
+          "桌位管理",
+          "快速点菜",
+          "厨房出单",
+          "结账与收据",
+          "营业报表"
+        ],
+        "en": [
+          "Menus & categories",
+          "Table management",
+          "Fast ordering",
+          "Kitchen tickets",
+          "Checkout & receipts",
+          "Daily reports"
+        ],
+        "th": [
+          "เมนูและหมวดหมู่",
+          "จัดการโต๊ะ",
+          "สั่งอาหารรวดเร็ว",
+          "ใบสั่งครัว",
+          "ชำระเงินและใบเสร็จ",
+          "รายงานประจำวัน"
+        ],
+        "lo": [
+          "ເມນູ ແລະໝວດໝູ່",
+          "ຈັດການໂຕະ",
+          "ສັ່ງອາຫານໄວ",
+          "ໃບສັ່ງຄົວ",
+          "ຊຳລະເງິນ ແລະໃບບິນ",
+          "ລາຍງານປະຈຳວັນ"
+        ]
       }
     }
   ]

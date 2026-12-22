@@ -223,3 +223,11 @@ body.edit-mode .edit-banner{display:flex}
 .file{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
 .file b{display:block;font-size:14px;word-break:break-all}.file small{color:var(--muted)}
 .file code{grid-column:1/-1;font-size:11px;color:var(--muted);word-break:break-all}
+.whatsnew{margin:0 30px 24px;padding:20px 22px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 14%,transparent),color-mix(in srgb,var(--c2) 10%,transparent));border:1px solid color-mix(in srgb,var(--c1) 35%,transparent)}
+.whatsnew h4{margin:0 0 6px;font-size:17px}
+.mdbody{font-size:14px;color:var(--muted)}
+.mdbody h4,.mdbody h5,.mdbody h6{color:var(--ink);margin:14px 0 4px;font-size:15px}
+.mdbody h4{font-size:17px;color:var(--c1)}
+.mdbody ul{margin:4px 0 8px;padding-left:20px}.mdbody li{margin:3px 0}
+.mdbody p{margin:4px 0}.mdbody b{color:var(--ink)}
+.changelog .ver .mdbody{grid-column:1/-1}
