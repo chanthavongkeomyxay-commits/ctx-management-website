@@ -14,7 +14,7 @@ window.SITE_CONFIG = {
       "CTXManagement",
       "ซีทีเอ็กซ์"
     ],
-    "googleVerification": "",
+    "googleVerification": "TTZ9A4lvX33PgnB9LBrnDmPKA25OFzThjl_E6CZCKog",
     "email": "hello@ctxmanagement.com",
     "defaultLanguage": "zh",
     "githubRepo": "chanthavongkeomyxay-commits/ctx-management-website",
