@@ -32,7 +32,8 @@ function pickConfig(pub) {
 }
 let cfg = pickConfig(published);
 const A = () => Object.assign({ theme: "dark", accent1: "#6366f1", accent2: "#06b6d4", orbs: true, motion: true, glow: true, iconSize: "large" }, cfg.site.appearance || {});
-let lang = localStorage.getItem(LS.lang) || cfg.site.defaultLanguage || "zh";
+// The pages /en/ /th/ /lo/ (built for search engines) open in their own language.
+let lang = document.documentElement.dataset.pageLang || localStorage.getItem(LS.lang) || cfg.site.defaultLanguage || "zh";
 if (!LANGS.includes(lang)) lang = "zh";
 let filter = "all";
 let isOwner = sessionStorage.getItem("ctx-owner") === "1";
@@ -145,7 +146,7 @@ function applySite() {
   const s = cfg.site;
   $("#siteName").textContent = s.name; $("#footName").textContent = s.name; $("#logoText").textContent = s.logoText || "CTX";
   $("#mailBtn").href = "mailto:" + (s.email || "");
-  document.title = s.name + " | " + t("navProducts");
+  document.title = s.name + " | " + t("seoTitle");
   $("#year").textContent = new Date().getFullYear();
   const ab = s.about || {};
   $("#aboutTitle").textContent = L(ab.title);

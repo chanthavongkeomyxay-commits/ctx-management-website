@@ -23,6 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+        id: pages
+      - name: Build pages for search engines
+        continue-on-error: true # the plain site must still be published if this fails
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: node .github/scripts/build_seo.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

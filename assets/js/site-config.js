@@ -8,6 +8,13 @@ window.SITE_CONFIG = {
   "site": {
     "name": "CTX Management",
     "logoText": "CTX",
+    "aliases": [
+      "CTX",
+      "CTX Software",
+      "CTXManagement",
+      "ซีทีเอ็กซ์"
+    ],
+    "googleVerification": "",
     "email": "hello@ctxmanagement.com",
     "defaultLanguage": "zh",
     "githubRepo": "chanthavongkeomyxay-commits/ctx-management-website",
@@ -48,6 +55,11 @@ window.SITE_CONFIG = {
   "products": [
     {
       "id": "my-money-reset",
+      "aliases": [
+        "MMR",
+        "MyMoneyReset",
+        "Money Reset"
+      ],
       "photo": "https://images.unsplash.com/photo-1633158829585-23ba8f7c8caf?auto=format&fit=crop&w=1000&q=70",
       "kind": "finance",
       "image": "assets/img/my-money-reset.png",
@@ -133,6 +145,9 @@ window.SITE_CONFIG = {
     },
     {
       "id": "inventory",
+      "aliases": [
+        "Mang Khang"
+      ],
       "photo": "https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&fit=crop&w=1000&q=70",
       "kind": "inventory",
       "image": "assets/img/mangkhang.png",
@@ -206,6 +221,9 @@ window.SITE_CONFIG = {
     },
     {
       "id": "restaurant",
+      "aliases": [
+        "Mang Khang Restaurant"
+      ],
       "photo": "https://images.unsplash.com/photo-1778795165220-954068f205c6?auto=format&fit=crop&w=1000&q=70",
       "kind": "restaurant",
       "image": "assets/img/mangkhang-restaurant.png",

@@ -19,6 +19,11 @@
 ## 修改网站内容
 登记后在设置模式里修改 → 设置 → 发布 / 安全 → **导出配置文件** → **上传到 GitHub** → 把下载的 `site-config.js` 拖进去 → Commit。1–2 分钟后网站更新。
 
+## 搜索引擎（Google / Bing）
+每次部署时 `.github/scripts/build_seo.mjs` 会自动生成：各语言首页（`/`、`/en/`、`/th/`、`/lo/`）、每款软件的独立页面（`/apps/<软件id>/`）和 `sitemap.xml`。内容来自 `site-config.js`，不需要手动修改。
+- 别名 / 缩写：`site-config.js` 里的 `aliases`（网站和每款软件各有一个）。
+- Google Search Console 验证码：填在 `site.googleVerification`，验证后提交 `sitemap.xml`。
+
 ## 文件说明
 - `index.html` 首页；`assets/css/style.css` 样式
 - `assets/js/site-config.js` 网站内容（软件名称、介绍、颜色、照片、业主账号）
