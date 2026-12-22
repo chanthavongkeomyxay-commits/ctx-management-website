@@ -54,7 +54,8 @@ function head(l, { title, desc, image, pathFor, ld }) {
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:image" content="${esc(abs(image))}">`,
-    ...(site.googleVerification ? [`<meta name="google-site-verification" content="${esc(site.googleVerification)}">`] : []),
+    // One code or a list: Google issues a different code per property and account.
+    ...[site.googleVerification].flat().filter(Boolean).map(c => `<meta name="google-site-verification" content="${esc(c)}">`),
     jsonLd(ld),
   ].join("\n  ");
 }
