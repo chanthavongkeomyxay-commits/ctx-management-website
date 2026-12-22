@@ -2,7 +2,7 @@
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const LS = { draft: "ctx-config-draft", hash: "ctx-owner-hash", lang: "ctx-language", theme: "ctx-theme", motion: "ctx-motion" };
+const LS = { draft: "ctx-config-draft", hash: "ctx-owner-hash", lang: "ctx-language", token: "ctx-gh-token" };
 const LANGS = ["zh", "en", "th", "lo"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = u => { u = String(u || "").trim(); return /^(https?:|data:image\/|[\w./-])/i.test(u) && !/^javascript:/i.test(u) ? u : ""; };
@@ -24,14 +24,23 @@ const md = txt => {
 
 /* ---------------- state ---------------- */
 const published = clone(window.SITE_CONFIG);
-let cfg = (() => { try { const d = JSON.parse(localStorage.getItem(LS.draft)); if (d && d.products) return d; } catch (e) {} return clone(published); })();
+const stamp = c => Date.parse(c?.updatedAt || 0) || 0;
+// Owner's unpublished edits win only while they are newer than what is published.
+function pickConfig(pub) {
+  try { const d = JSON.parse(localStorage.getItem(LS.draft)); if (d && d.products && stamp(d) > stamp(pub)) return d; } catch (e) {}
+  localStorage.removeItem(LS.draft); return clone(pub);
+}
+let cfg = pickConfig(published);
+const A = () => Object.assign({ theme: "dark", accent1: "#6366f1", accent2: "#06b6d4", orbs: true, motion: true, glow: true, iconSize: "large" }, cfg.site.appearance || {});
 let lang = localStorage.getItem(LS.lang) || cfg.site.defaultLanguage || "zh";
 if (!LANGS.includes(lang)) lang = "zh";
 let filter = "all";
 let isOwner = sessionStorage.getItem("ctx-owner") === "1";
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.zh[k] || k;
 const L = o => (o && typeof o === "object" && !Array.isArray(o)) ? (o[lang] || o.zh || o.en || "") : (o || "");
-const saveDraft = () => localStorage.setItem(LS.draft, JSON.stringify(cfg));
+const saveDraft = () => { cfg.updatedAt = new Date().toISOString(); localStorage.setItem(LS.draft, JSON.stringify(cfg)); updatePubState(); };
+const hasDraft = () => !!localStorage.getItem(LS.draft);
+const textBlocks = txt => String(txt || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
 
 /* ---------------- SHA-256 (pure JS, works on file:// and https) ---------------- */
 function sha256(ascii) {
@@ -138,10 +147,14 @@ function applySite() {
   $("#mailBtn").href = "mailto:" + (s.email || "");
   document.title = s.name + " | " + t("navProducts");
   $("#year").textContent = new Date().getFullYear();
+  const ab = s.about || {};
+  $("#aboutTitle").textContent = L(ab.title);
+  const st = $("#aboutStory"); st.textContent = ""; textBlocks(L(ab.story)).forEach(x => { const el = document.createElement("p"); el.textContent = x; st.appendChild(el); });
+  $("#aboutMission").textContent = L(ab.mission); $("#aboutMission").hidden = !L(ab.mission);
 }
 function renderHero() {
   const ps = cfg.products.slice(0, 3);
-  $("#heroVisual").innerHTML = ps.map(p => `<div class="float-card" style="${colorVars(p)}">${artFor(p)}<b>${esc(L(p.name))}</b><small>${esc(L(p.category))}</small></div>`).join("");
+  $("#heroVisual").innerHTML = ps.map(p => `<div class="float-card" style="${colorVars(p)}">${artFor(p)}${p.image && safeUrl(p.image) ? `<img class="mini-icon" src="${esc(safeUrl(p.image))}" alt="">` : ""}<b>${esc(L(p.name))}</b><small>${esc(L(p.category))}</small></div>`).join("");
   $("#statCount").textContent = cfg.products.length;
 }
 function renderFilters() {
@@ -204,16 +217,24 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal
 function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); }
 
 /* ---------------- theme / motion ---------------- */
+const PRESETS = [["#6366f1", "#06b6d4"], ["#10b981", "#06b6d4"], ["#f97316", "#f43f5e"], ["#8b5cf6", "#ec4899"], ["#0ea5e9", "#22c55e"], ["#eab308", "#f97316"]];
 function applyTheme() {
-  const pref = localStorage.getItem(LS.theme) || cfg.site.defaultTheme || "dark";
-  const real = pref === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : pref;
-  document.documentElement.dataset.theme = real;
-  $$("[data-theme-set]").forEach(b => b.classList.toggle("active", b.dataset.themeSet === pref));
-  const m = localStorage.getItem(LS.motion) || "on";
-  document.body.style.setProperty("--motion", m);
-  let st = $("#noMotion"); if (m === "off" && !st) { st = document.createElement("style"); st.id = "noMotion"; st.textContent = "*{animation:none!important}"; document.head.appendChild(st); } if (m === "on" && st) st.remove();
-  $$("[data-motion-set]").forEach(b => b.classList.toggle("active", b.dataset.motionSet === m));
+  const ap = A();
+  const real = ap.theme === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : ap.theme;
+  const root = document.documentElement;
+  root.dataset.theme = real;
+  root.style.setProperty("--brand1", ap.accent1); root.style.setProperty("--brand2", ap.accent2);
+  document.body.classList.toggle("no-orbs", !ap.orbs);
+  document.body.classList.toggle("no-motion", !ap.motion);
+  document.body.classList.toggle("no-glow", !ap.glow);
+  document.body.dataset.icon = ap.iconSize;
+  $$("[data-theme-set]").forEach(b => b.classList.toggle("active", b.dataset.themeSet === ap.theme));
+  $$("[data-icon-set]").forEach(b => b.classList.toggle("active", b.dataset.iconSet === ap.iconSize));
+  const c1 = $("#acc1"), c2 = $("#acc2"); if (c1) { c1.value = ap.accent1; c2.value = ap.accent2; }
+  $("#fxOrbs").checked = ap.orbs; $("#fxMotion").checked = ap.motion; $("#fxGlow").checked = ap.glow;
+  $("#presets").innerHTML = PRESETS.map(([x, y]) => `<button class="preset ${x === ap.accent1 && y === ap.accent2 ? "active" : ""}" data-preset="${x},${y}" style="background:linear-gradient(135deg,${x},${y})" aria-label="${x} ${y}"></button>`).join("");
 }
+function setLook(patch) { cfg.site.appearance = Object.assign(A(), patch); saveDraft(); applyTheme(); }
 
 /* ---------------- drawer ---------------- */
 function openDrawer(pane) {
@@ -232,8 +253,10 @@ function refreshOwnerUI() {
   $$(".visitor-only").forEach(el => el.hidden = isOwner);
   document.body.classList.toggle("edit-mode", isOwner && document.body.dataset.editing !== "0");
   if (!isOwner && !$("#paneView").classList.contains("active")) switchPane("paneView");
-  const s = cfg.site; $("#sName").value = s.name; $("#sLogo").value = s.logoText; $("#sEmail").value = s.email; $("#sLang").value = s.defaultLanguage; $("#sTheme").value = s.defaultTheme;
-  updateOwnerBtn();
+  const s = cfg.site; $("#sName").value = s.name; $("#sLogo").value = s.logoText; $("#sEmail").value = s.email; $("#sLang").value = s.defaultLanguage;
+  const ab = s.about || {}; $("#aTitle").value = (ab.title || {})[lang] || ""; $("#aStory").value = (ab.story || {})[lang] || ""; $("#aMission").value = (ab.mission || {})[lang] || "";
+  $("#ghToken").value = localStorage.getItem(LS.token) ? "••••••••••••" : "";
+  updateOwnerBtn(); updatePubState();
 }
 function updateOwnerBtn() {
   const b = $("#ownerBtn"); if (!b) return;
@@ -290,7 +313,9 @@ $("#savePw").addEventListener("click", () => {
 
 /* ---------------- site settings ---------------- */
 $("#saveSite").addEventListener("click", () => {
-  Object.assign(cfg.site, { name: $("#sName").value.trim() || "CTX Management", logoText: $("#sLogo").value.trim() || "CTX", email: $("#sEmail").value.trim(), defaultLanguage: $("#sLang").value, defaultTheme: $("#sTheme").value });
+  Object.assign(cfg.site, { name: $("#sName").value.trim() || "CTX Management", logoText: $("#sLogo").value.trim() || "CTX", email: $("#sEmail").value.trim(), defaultLanguage: $("#sLang").value });
+  const ab = cfg.site.about = cfg.site.about || {};
+  [["title", "#aTitle"], ["story", "#aStory"], ["mission", "#aMission"]].forEach(([k, id]) => { ab[k] = ab[k] || {}; ab[k][lang] = $(id).value.trim(); });
   saveDraft(); applySite(); toast(t("saved"));
 });
 
@@ -373,9 +398,47 @@ $("#editForm").addEventListener("submit", e => {
 $("#editModal").addEventListener("click", e => { if (e.target.closest("[data-close]") || e.target.id === "editModal") draftEdit = null; });
 
 /* ---------------- publish ---------------- */
-$("#exportCfg").addEventListener("click", () => {
+function configJs() {
   const out = clone(cfg); out.owner = { emailHash: cfg.owner?.emailHash || "", passwordHash: ownerHash() };
-  const js = "/*\n * CTX Management 网站内容配置（由设置模式导出 " + new Date().toISOString().slice(0, 10) + "）\n * 用这个文件替换网站里的 assets/js/site-config.js，再重新上传网站。\n */\nwindow.SITE_CONFIG = " + JSON.stringify(out, null, 2) + ";\n";
+  out.updatedAt = cfg.updatedAt || new Date().toISOString();
+  out.products.forEach(p => { delete p.history; delete p.files; delete p.releaseDate; });
+  return "/*\n * CTX Management 网站内容配置（由设置模式发布 " + out.updatedAt.slice(0, 10) + "）\n * 业主在网站「登记 → 设置 → 发布」修改后会自动更新这个文件。\n */\nwindow.SITE_CONFIG = " + JSON.stringify(out, null, 2) + ";\n";
+}
+function updatePubState() {
+  const el = $("#pubState"); if (!el) return;
+  const d = hasDraft();
+  el.className = "pubstate " + (d ? "warn" : "ok");
+  el.textContent = d ? t("unpublished") : t("allPublished");
+  const bb = $("#bannerPublish"); if (bb) bb.hidden = !d;
+}
+async function publishAll() {
+  const token = localStorage.getItem(LS.token);
+  if (!repo()) return toast("✕ repo");
+  if (!token) { openDrawer("panePublish"); $("#tokenBox").open = true; return toast(t("needToken")); }
+  const btns = [$("#publishBtn"), $("#bannerPublish")]; btns.forEach(b => b && (b.disabled = true));
+  toast(t("publishing"));
+  try {
+    if (!cfg.updatedAt) cfg.updatedAt = new Date().toISOString();
+    const url = `https://api.github.com/repos/${repo()}/contents/assets/js/site-config.js`;
+    const h = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" };
+    const cur = await fetch(url + "?ref=main", { headers: h, cache: "no-store" });
+    if (!cur.ok) throw new Error(cur.status === 401 ? t("badToken") : "GET " + cur.status);
+    const { sha } = await cur.json();
+    const bytes = new TextEncoder().encode(configJs()); let bin = ""; bytes.forEach(x => bin += String.fromCharCode(x));
+    const put = await fetch(url, { method: "PUT", headers: h, body: JSON.stringify({ message: "Update site settings from owner panel", content: btoa(bin), sha, branch: "main" }) });
+    if (!put.ok) throw new Error(put.status === 401 || put.status === 403 ? t("badToken") : "PUT " + put.status);
+    localStorage.removeItem(LS.draft); updatePubState(); toast(t("published"));
+  } catch (e) { toast("✕ " + t("publishFail") + " " + (e.message || "")); }
+  finally { btns.forEach(b => b && (b.disabled = false)); }
+}
+$("#publishBtn").addEventListener("click", publishAll);
+$("#bannerPublish").addEventListener("click", publishAll);
+$("#saveToken").addEventListener("click", () => {
+  const v = $("#ghToken").value.trim(); if (!v || v.startsWith("•")) return;
+  localStorage.setItem(LS.token, v); $("#ghToken").value = "••••••••••••"; toast(t("tokenSaved"));
+});
+$("#exportCfg").addEventListener("click", () => {
+  const js = configJs();
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([js], { type: "text/javascript" })); a.download = "site-config.js"; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast(t("exported"));
 });
@@ -389,7 +452,7 @@ $("#importCfg").addEventListener("change", e => {
 });
 $("#resetCfg").addEventListener("click", () => {
   if (!confirm(t("confirmReset"))) return;
-  localStorage.removeItem(LS.draft); cfg = clone(published); renderAll(); refreshOwnerUI(); toast(t("resetDone"));
+  localStorage.removeItem(LS.draft); cfg = clone(published); applyTheme(); renderAll(); refreshOwnerUI(); loadUpdates(); toast(t("resetDone"));
 });
 
 /* ---------------- events ---------------- */
@@ -415,8 +478,14 @@ $("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); 
 const setLang = l => { lang = l; localStorage.setItem(LS.lang, l); renderAll(); };
 $("#language").addEventListener("change", e => setLang(e.target.value));
 $("#langSeg").addEventListener("click", e => { const b = e.target.closest("[data-lang-set]"); if (b) setLang(b.dataset.langSet); });
-$("#themeSeg").addEventListener("click", e => { const b = e.target.closest("[data-theme-set]"); if (b) { localStorage.setItem(LS.theme, b.dataset.themeSet); applyTheme(); } });
-$("#motionSeg").addEventListener("click", e => { const b = e.target.closest("[data-motion-set]"); if (b) { localStorage.setItem(LS.motion, b.dataset.motionSet); applyTheme(); } });
+$("#themeSeg").addEventListener("click", e => { const b = e.target.closest("[data-theme-set]"); if (b) setLook({ theme: b.dataset.themeSet }); });
+$("#iconSeg").addEventListener("click", e => { const b = e.target.closest("[data-icon-set]"); if (b) setLook({ iconSize: b.dataset.iconSet }); });
+$("#presets").addEventListener("click", e => { const b = e.target.closest("[data-preset]"); if (b) { const [x, y] = b.dataset.preset.split(","); setLook({ accent1: x, accent2: y }); } });
+$("#acc1").addEventListener("input", e => setLook({ accent1: e.target.value }));
+$("#acc2").addEventListener("input", e => setLook({ accent2: e.target.value }));
+$("#fxOrbs").addEventListener("change", e => setLook({ orbs: e.target.checked }));
+$("#fxMotion").addEventListener("change", e => setLook({ motion: e.target.checked }));
+$("#fxGlow").addEventListener("change", e => setLook({ glow: e.target.checked }));
 matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", applyTheme);
 
 /* ---------------- release manifests (updates/<id>.json, written by GitHub Actions) ---------------- */
@@ -436,5 +505,19 @@ async function loadUpdates() {
   renderAll();
 }
 
-applyTheme(); renderAll(); refreshOwnerUI(); loadUpdates();
+/* Always read the newest published settings (avoids stale browser cache after the owner publishes). */
+async function loadFreshConfig() {
+  if (!/^https?:/.test(location.protocol)) return;
+  try {
+    const txt = await fetch("assets/js/site-config.js", { cache: "no-cache" }).then(r => r.ok ? r.text() : "");
+    const c = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
+    if (c && c.products && stamp(c) > stamp(published)) {
+      Object.keys(published).forEach(k => delete published[k]); Object.assign(published, c);
+      if (!hasDraft() || stamp(c) >= stamp(cfg)) { cfg = pickConfig(published); applyTheme(); renderAll(); refreshOwnerUI(); }
+    }
+  } catch (e) {}
+}
+
+applyTheme(); renderAll(); refreshOwnerUI();
+loadFreshConfig().then(loadUpdates);
 })();

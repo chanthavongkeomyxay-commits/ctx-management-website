@@ -10,8 +10,36 @@ window.SITE_CONFIG = {
     "logoText": "CTX",
     "email": "hello@ctxmanagement.com",
     "defaultLanguage": "zh",
-    "defaultTheme": "dark",
-    "githubRepo": "chanthavongkeomyxay-commits/ctx-management-website"
+    "githubRepo": "chanthavongkeomyxay-commits/ctx-management-website",
+    "appearance": {
+      "theme": "dark",
+      "accent1": "#6366f1",
+      "accent2": "#06b6d4",
+      "orbs": true,
+      "motion": true,
+      "glow": true,
+      "iconSize": "large"
+    },
+    "about": {
+      "title": {
+        "th": "ซอฟต์แวร์ที่ช่วยให้ชีวิตและธุรกิจของคุณเดินหน้าได้อย่างราบรื่น",
+        "lo": "ຊອບແວທີ່ຊ່ວຍໃຫ້ຊີວິດ ແລະທຸລະກິດຂອງທ່ານກ້າວໜ້າຢ່າງລາບລື່ນ",
+        "zh": "让生活与生意顺畅前行的软件",
+        "en": "Software that keeps your life and business running smoothly"
+      },
+      "story": {
+        "th": "CTX Management เกิดขึ้นจากความตั้งใจง่าย ๆ ว่า เครื่องมือจัดการที่ดีไม่ควรยุ่งยาก ไม่ว่าจะเป็นการดูแลเงินในกระเป๋า การนับสต็อกในร้าน หรือการรับออร์เดอร์ในร้านอาหาร ทุกคนควรทำได้เองอย่างมั่นใจ\n\nเราจึงพัฒนาแอปที่ออกแบบมาจากงานจริงในชีวิตประจำวัน ใช้งานง่าย รองรับภาษาไทย ลาว อังกฤษ และจีน และพร้อมเติบโตไปพร้อมกับคุณ ตั้งแต่การวางแผนการเงินส่วนตัวไปจนถึงการบริหารธุรกิจ",
+        "lo": "CTX Management ເກີດຂຶ້ນຈາກຄວາມຕັ້ງໃຈງ່າຍໆ ວ່າ ເຄື່ອງມືຈັດການທີ່ດີບໍ່ຄວນຫຍຸ້ງຍາກ ບໍ່ວ່າຈະເປັນການດູແລເງິນໃນກະເປົາ ການນັບສະຕັອກໃນຮ້ານ ຫຼືການຮັບອໍເດີໃນຮ້ານອາຫານ ທຸກຄົນຄວນເຮັດໄດ້ເອງຢ່າງໝັ້ນໃຈ\n\nພວກເຮົາຈຶ່ງພັດທະນາແອັບທີ່ອອກແບບມາຈາກວຽກຈິງໃນຊີວິດປະຈຳວັນ ໃຊ້ງານງ່າຍ ຮອງຮັບພາສາລາວ ໄທ ອັງກິດ ແລະຈີນ ແລະພ້ອມເຕີບໂຕໄປພ້ອມກັບທ່ານ ຕັ້ງແຕ່ການວາງແຜນການເງິນສ່ວນຕົວ ຈົນເຖິງການບໍລິຫານທຸລະກິດ",
+        "zh": "CTX Management 源于一个简单的想法：好的管理工具不应该复杂。无论是管好口袋里的钱、清点店里的库存，还是在餐厅接单，每个人都应该能自信地自己完成。\n\n因此，我们从真实的日常工作出发开发软件：简单好用，支持中文、泰文、老挝文和英文，并陪你一起成长，从个人理财到经营生意。",
+        "en": "CTX Management started from a simple belief: good management tools shouldn't be complicated. Whether you're looking after the money in your wallet, counting stock in your shop or taking orders in your restaurant, you should be able to do it yourself with confidence.\n\nSo we build apps shaped by real everyday work: easy to use, available in Thai, Lao, English and Chinese, and ready to grow with you, from personal budgeting to running a business."
+      },
+      "mission": {
+        "th": "เป้าหมายของเราคือให้ทุกคนเพลิดเพลินกับการใช้แอปของเรา ทั้งในการใช้ชีวิต การทำงาน และการทำธุรกิจ ให้ทุกอย่างราบรื่นไม่สะดุด จัดการได้ง่ายดาย เพื่อสร้างความยั่งยืนและความมั่งคั่งให้กับลูกค้าทุกคน",
+        "lo": "ເປົ້າໝາຍຂອງພວກເຮົາແມ່ນໃຫ້ທຸກຄົນມ່ວນຊື່ນກັບການໃຊ້ແອັບຂອງພວກເຮົາ ທັງໃນການດຳລົງຊີວິດ ການເຮັດວຽກ ແລະການເຮັດທຸລະກິດ ໃຫ້ທຸກຢ່າງລາບລື່ນບໍ່ສະດຸດ ຈັດການໄດ້ງ່າຍດາຍ ເພື່ອສ້າງຄວາມຍືນຍົງ ແລະຄວາມຮັ່ງມີໃຫ້ກັບລູກຄ້າທຸກຄົນ",
+        "zh": "我们的目标是让每个人都能享受使用我们的软件，无论是在生活、工作还是经商中，一切顺畅不卡顿、轻松管理，为每一位客户创造可持续的发展与财富。",
+        "en": "Our goal is for everyone to enjoy using our apps in daily life, at work and in business: everything runs smoothly without a hitch and is easy to manage, building lasting stability and prosperity for every customer."
+      }
+    }
   },
   "owner": {
     "emailHash": "6f31311ab893e6651708716a9ff446f63887ab2835391299286378b2be69f31a",
@@ -249,5 +277,6 @@ window.SITE_CONFIG = {
         ]
       }
     }
-  ]
+  ],
+  "updatedAt": "2026-12-22T13:24:27Z"
 };

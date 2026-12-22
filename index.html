@@ -20,7 +20,7 @@
     <a class="brand" href="#top"><span class="logo" id="logoText">CTX</span><span class="bn" id="siteName">CTX Management</span></a>
     <nav class="navlinks">
       <a href="#software" data-i18n="navProducts">软件产品</a>
-      <a href="#why" data-i18n="navAbout">关于我们</a>
+      <a href="#about" data-i18n="navAbout">关于我们</a>
       <a href="#install" data-i18n="navInstall">安装说明</a>
       <a href="#contact" data-i18n="navContact">联系我们</a>
     </nav>
@@ -64,6 +64,22 @@
       </div>
       <div class="filters" id="filters"></div>
       <div class="products" id="products"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="about-text">
+        <div class="eyebrow" data-i18n="aboutEyebrow">ABOUT US</div>
+        <h2 id="aboutTitle"></h2>
+        <div id="aboutStory" class="story"></div>
+        <blockquote id="aboutMission"></blockquote>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><span style="--p1:#22d3ee;--p2:#6366f1">🌊</span><div><b data-i18n="p1t"></b><p data-i18n="p1d"></p></div></div>
+        <div class="pillar"><span style="--p1:#f59e0b;--p2:#f97316">⚡</span><div><b data-i18n="p2t"></b><p data-i18n="p2d"></p></div></div>
+        <div class="pillar"><span style="--p1:#10b981;--p2:#84cc16">🌱</span><div><b data-i18n="p3t"></b><p data-i18n="p3d"></p></div></div>
+      </div>
     </div>
   </section>
 
@@ -141,27 +157,44 @@
   <div class="drawer-head"><h3 data-i18n="settings">设置</h3><button class="icon-btn" id="drawerClose">✕</button></div>
   <div class="tabs" id="tabs">
     <button class="tab active" data-pane="paneView" data-i18n="tabView">显示</button>
+    <button class="tab owner-only" data-pane="paneLook" data-i18n="tabLook" hidden>外观</button>
     <button class="tab owner-only" data-pane="paneSite" data-i18n="tabSite" hidden>网站资料</button>
     <button class="tab owner-only" data-pane="paneProducts" data-i18n="tabProducts" hidden>产品管理</button>
     <button class="tab owner-only" data-pane="panePublish" data-i18n="tabPublish" hidden>发布 / 安全</button>
   </div>
   <div class="drawer-body">
     <div class="pane active" id="paneView">
+      <label class="f" data-i18n="language">语言</label>
+      <div class="seg" id="langSeg">
+        <button data-lang-set="zh">中文</button><button data-lang-set="en">English</button><button data-lang-set="th">ไทย</button><button data-lang-set="lo">ລາວ</button>
+      </div>
+      <div class="note visitor-only" data-i18n-html="ownerHint"></div>
+    </div>
+
+    <div class="pane" id="paneLook">
+      <div class="note" data-i18n-html="lookHint"></div>
       <label class="f" data-i18n="theme">主题模式</label>
       <div class="seg" id="themeSeg">
         <button data-theme-set="dark">🌙 <span data-i18n="dark">深色</span></button>
         <button data-theme-set="light">☀️ <span data-i18n="light">浅色</span></button>
         <button data-theme-set="auto">🖥 <span data-i18n="auto">跟随系统</span></button>
       </div>
-      <label class="f" data-i18n="language">语言</label>
-      <div class="seg" id="langSeg">
-        <button data-lang-set="zh">中文</button><button data-lang-set="en">English</button><button data-lang-set="th">ไทย</button><button data-lang-set="lo">ລາວ</button>
+      <label class="f" data-i18n="presetsL">配色</label>
+      <div class="presets" id="presets"></div>
+      <div class="row2">
+        <div><label class="f" data-i18n="accent1L">主色</label><input class="in" type="color" id="acc1"></div>
+        <div><label class="f" data-i18n="accent2L">渐变色</label><input class="in" type="color" id="acc2"></div>
       </div>
-      <label class="f" data-i18n="motion">动画效果</label>
-      <div class="seg" id="motionSeg">
-        <button data-motion-set="on" data-i18n="on">开启</button><button data-motion-set="off" data-i18n="off">关闭</button>
+      <label class="f" data-i18n="effectsL">效果</label>
+      <div class="toggles">
+        <label class="tg"><input type="checkbox" id="fxOrbs"><span data-i18n="orbsL">背景光晕</span></label>
+        <label class="tg"><input type="checkbox" id="fxMotion"><span data-i18n="motion">动画效果</span></label>
+        <label class="tg"><input type="checkbox" id="fxGlow"><span data-i18n="glowL">图标发光</span></label>
       </div>
-      <div class="note visitor-only" data-i18n-html="ownerHint">你是网站业主？点击右上角 <b>业主登录</b>，即可进入设置模式修改网站内容和产品。</div>
+      <label class="f" data-i18n="iconSizeL">图标大小</label>
+      <div class="seg" id="iconSeg">
+        <button data-icon-set="normal" data-i18n="sizeN">标准</button><button data-icon-set="large" data-i18n="sizeL">大</button><button data-icon-set="xl" data-i18n="sizeXL">特大</button>
+      </div>
     </div>
 
     <div class="pane" id="paneSite">
@@ -170,31 +203,40 @@
         <div><label class="f" data-i18n="logoL">Logo 文字</label><input class="in" id="sLogo" maxlength="4"></div>
         <div><label class="f" data-i18n="emailL">客服邮箱</label><input class="in" id="sEmail" type="email"></div>
       </div>
-      <div class="row2">
-        <div><label class="f" data-i18n="defLangL">默认语言</label><select class="in" id="sLang"><option value="zh">中文</option><option value="en">English</option><option value="th">ไทย</option><option value="lo">ລາວ</option></select></div>
-        <div><label class="f" data-i18n="defThemeL">默认主题</label><select class="in" id="sTheme"><option value="dark">Dark</option><option value="light">Light</option><option value="auto">Auto</option></select></div>
-      </div>
+      <label class="f" data-i18n="defLangL">默认语言</label><select class="in" id="sLang"><option value="zh">中文</option><option value="en">English</option><option value="th">ไทย</option><option value="lo">ລາວ</option></select>
+      <div class="note" style="margin-top:20px" data-i18n-html="aboutEditHint"></div>
+      <label class="f" data-i18n="aboutTitleL">标题</label><input class="in" id="aTitle">
+      <label class="f" data-i18n="aboutStoryL">我们的故事</label><textarea class="in" id="aStory" style="min-height:130px"></textarea>
+      <label class="f" data-i18n="aboutMissionL">我们的使命</label><textarea class="in" id="aMission"></textarea>
       <div class="formbtns"><button class="sbtn pri" id="saveSite" data-i18n="save">保存</button></div>
     </div>
 
     <div class="pane" id="paneProducts">
-      <div class="note" data-i18n-html="prodHint">拖动顺序用 ↑ ↓，点 <b>编辑</b> 修改名称、颜色、图片和下载链接。</div>
+      <div class="note" data-i18n-html="prodHint"></div>
       <div class="plist" id="plist"></div>
       <div class="formbtns"><button class="sbtn pri" id="addProduct">＋ <span data-i18n="addProduct">添加软件</span></button></div>
     </div>
 
     <div class="pane" id="panePublish">
-      <label class="f" data-i18n="releaseTitle">发布软件新版本</label>
-      <div class="note" data-i18n-html="releaseHint">在「产品管理」里点软件旁边的 <b>⬆</b>，会打开 GitHub 发布页面：把新的安装包（APK / EXE）拖进去，写上更新内容，点 <b>Publish release</b>。大约 1–2 分钟后网站会自动显示新版本、新的下载链接和校验值，客户就能下载更新。</div>
+      <label class="f" data-i18n="publishTitle">发布网站</label>
+      <div class="pubstate" id="pubState"></div>
+      <button class="sbtn pri big" id="publishBtn">🚀 <span data-i18n="publishAll">发布给所有人</span></button>
+      <details class="tokenbox" id="tokenBox">
+        <summary data-i18n="tokenL">GitHub 发布密钥</summary>
+        <div class="note" data-i18n-html="tokenHint"></div>
+        <div style="display:flex;gap:8px"><input class="in" type="password" id="ghToken" autocomplete="off" placeholder="github_pat_..."><button class="sbtn" id="saveToken" data-i18n="save">保存</button></div>
+      </details>
+      <label class="f" style="margin-top:22px" data-i18n="releaseTitle">发布软件新版本</label>
+      <div class="note" data-i18n-html="releaseHint"></div>
       <div class="formbtns" style="justify-content:flex-start;margin-top:0"><a class="sbtn" id="ghReleases" target="_blank" rel="noopener" data-i18n="allReleases">查看所有版本</a></div>
-      <label class="f" style="margin-top:22px" data-i18n="contentTitle">发布网站内容修改</label>
-      <div class="note" data-i18n-html="publishHint"><b>重要：</b>在这里修改的内容先保存在这台电脑的浏览器里。要让所有访客看到，请点「导出配置文件」，用下载的 <b>site-config.js</b> 替换网站文件夹里的 <b>assets/js/site-config.js</b>，再重新上传。</div>
-      <div class="formbtns" style="justify-content:flex-start">
-        <button class="sbtn pri" id="exportCfg">⬇ <span data-i18n="exportCfg">导出配置文件</span></button>
-        <label class="sbtn" style="cursor:pointer">⬆ <span data-i18n="importCfg">导入配置</span><input type="file" id="importCfg" accept=".js,.json" hidden></label>
-        <a class="sbtn" id="ghUpload" target="_blank" rel="noopener">⬆ <span data-i18n="ghUpload">上传到 GitHub</span></a>
-        <button class="sbtn danger" id="resetCfg" data-i18n="resetCfg">放弃本地修改</button>
-      </div>
+      <details style="margin-top:18px"><summary class="f" style="cursor:pointer" data-i18n="advanced">高级</summary>
+        <div class="formbtns" style="justify-content:flex-start">
+          <button class="sbtn" id="exportCfg">⬇ <span data-i18n="exportCfg">导出配置文件</span></button>
+          <label class="sbtn" style="cursor:pointer">⬆ <span data-i18n="importCfg">导入配置</span><input type="file" id="importCfg" accept=".js,.json" hidden></label>
+          <a class="sbtn" id="ghUpload" target="_blank" rel="noopener">⬆ <span data-i18n="ghUpload">上传到 GitHub</span></a>
+          <button class="sbtn danger" id="resetCfg" data-i18n="resetCfg">放弃本地修改</button>
+        </div>
+      </details>
       <label class="f" style="margin-top:24px" data-i18n="changePw">修改业主密码</label>
       <div class="row2"><input class="in" type="password" id="npw1" placeholder="••••••" autocomplete="new-password"><input class="in" type="password" id="npw2" placeholder="••••••" autocomplete="new-password"></div>
       <div class="err" id="pwErr"></div>
@@ -206,7 +248,7 @@
   </div>
 </aside>
 
-<div class="edit-banner" id="editBanner">✏️ <span data-i18n="editMode">设置模式已开启：点击卡片上的「编辑」修改产品</span><button id="exitEdit" data-i18n="exitEdit">完成</button></div>
+<div class="edit-banner" id="editBanner">✏️ <span data-i18n="editMode">设置模式已开启：点击卡片上的「编辑」修改产品</span><button id="bannerPublish">🚀 <span data-i18n="publishAll">发布</span></button><button id="exitEdit" data-i18n="exitEdit">完成</button></div>
 <div class="toast" id="toast"></div>
 
 <script src="assets/js/site-config.js"></script>
