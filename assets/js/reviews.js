@@ -12,6 +12,7 @@ const TAGS = { easy: "👌", design: "🎨", speed: "⚡", features: "🧰", rel
 const BAD = { hard: "😵", ugly: "🖼️", slow: "🐢", missing: "🧩", bugs: "🐞", nolang: "🗣️" };
 const HAPPY = 4; // 4 and 5 stars count as satisfied, 1 to 3 as not satisfied
 const MAX_ALL = 5000;
+const LINK = /https?:\/\/|www[.]/i; // refused by firebase/firestore.rules too
 const PAGE = 20, CACHE = "ctx-reviews-cache", CACHE_MS = 5 * 60e3, AUTH = "ctx-reviews-auth", MINE = "ctx-my-reviews";
 let ui, items = [], stats = {}, more = false, status = "idle", app = "all", loadedFor = "";
 let auth = null, inbox = null, ownerView = "summary";
@@ -141,7 +142,7 @@ function openForm(id) {
     <fieldset><legend class="f">${t("rvStars")}</legend><div class="starpick">${[1, 2, 3, 4, 5].map(i => `<label><input type="radio" name="stars" value="${i}" aria-label="${i} / 5">★</label>`).join("")}</div></fieldset>
     <fieldset><legend class="f">${t("rvLikes")}</legend><div class="likepick">${Object.keys(TAGS).map(k => `<label><input type="checkbox" name="likes" value="${k}"><span>${TAGS[k]} ${t("rvL_" + k)}</span></label>`).join("")}</div></fieldset>
     <fieldset><legend class="f">${t("rvDislikes")}</legend><div class="likepick bad">${Object.keys(BAD).map(k => `<label><input type="checkbox" name="dislikes" value="${k}"><span>${BAD[k]} ${t("rvD_" + k)}</span></label>`).join("")}</div></fieldset>
-    <label class="f" for="rvText">${t("rvText")}</label><textarea class="in" id="rvText" name="text" maxlength="1000" placeholder="${esc(t("rvTextPh"))}"></textarea>
+    <label class="f" for="rvText">${t("rvText")}</label><textarea class="in" id="rvText" name="text" maxlength="1000" placeholder="${esc(t("rvTextPh"))}" aria-describedby="rvLinkHint"></textarea><small class="rv-hint" id="rvLinkHint">${t("rvLinkHint")}</small>
     <label class="f" for="rvName">${t("rvName")}</label><input class="in" id="rvName" name="name" maxlength="40" autocomplete="nickname">
     <input class="rv-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="err" id="rvErr" role="alert"></div>
@@ -155,6 +156,7 @@ async function submit(e) {
   err.textContent = "";
   if (!id) return err.textContent = t("rvNeedApp");
   if (!stars) return err.textContent = t("rvNeedStars");
+  if (LINK.test(d.get("text")) || LINK.test(d.get("name"))) return err.textContent = t("rvNoLinks");
   const mine = readJson(localStorage, MINE) || {};
   if (Date.now() - (mine[id] || 0) < 864e5) return err.textContent = t("rvAlready");
   btn.disabled = true;
