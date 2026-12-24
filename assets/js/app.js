@@ -132,6 +132,21 @@ const dlBtn = (p, cls = "dl") => isReleased(p)
   ? `<a class="${cls}" href="${esc(safeUrl(p.downloadUrl))}" download="${esc(fileName(p))}" data-stop>⬇ ${t("download")}</a>`
   : `<span class="${cls}" aria-disabled="true">${t("comingSoon")}</span>`;
 
+/* ---------------- companion apps (shown inside their main app, see companions.js) ---------------- */
+const COMPANIONS = window.CTX_COMPANIONS || {};
+const companions = p => COMPANIONS[p.id] || [];
+const platforms = p => [...new Set([p.platform, ...companions(p).map(c => c.platform)].filter(Boolean))];
+const smallIcon = c => iconHtml(c, "comp-icon");
+const compStrip = p => companions(p).map(c => `<div class="comp">${smallIcon(c)}
+  <div class="grow"><b>${esc(L(c.name))}</b><small>${esc(L(c.tagline))}</small><small>${esc(c.platform)}${c.version ? ` · ${t("version")} ${esc(c.version)}` : ""}${c.size ? ` · ${esc(c.size)}` : ""}</small></div>${dlBtn(c)}</div>`).join("");
+const compDetail = p => companions(p).map(c => `<section class="comp-detail">
+  <div class="comp">${smallIcon(c)}<div class="grow"><h4>${esc(L(c.name))}</h4><small>${esc(L(c.tagline))}</small></div>${dlBtn(c)}</div>
+  <p>${esc(L(c.description))}</p>
+  <ul class="flist">${(L(c.features) || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+  <p class="comp-note">${esc(L(c.note))}</p>
+  <div class="specs"><div>${t("platform")}<b>${esc(c.platform)}</b></div><div>${t("version")}<b>${esc(c.version || "—")}</b></div><div>${t("size")}<b>${esc(c.size || "—")}</b></div><div>${t("requirements")}<b>${esc(c.requirements || "—")}</b></div></div>
+  ${c.sha256 ? `<div class="hash"><b>${t("sha")}</b><br>${esc(c.sha256)}</div>` : ""}</section>`).join("");
+
 /* ---------------- rendering ---------------- */
 function applyI18n() {
   document.documentElement.lang = { zh: "zh-CN", en: "en", th: "th", lo: "lo" }[lang];
@@ -159,23 +174,23 @@ function renderHero() {
   $("#statCount").textContent = cfg.products.length;
 }
 function renderFilters() {
-  const plats = [...new Set(cfg.products.map(p => p.platform).filter(Boolean))];
+  const plats = [...new Set(cfg.products.flatMap(platforms))];
   if (!["all", ...plats].includes(filter)) filter = "all";
   $("#filters").innerHTML = ["all", ...plats].map(f => `<button class="chip ${f === filter ? "active" : ""}" data-filter="${esc(f)}">${f === "all" ? t("all") : esc(f)}</button>`).join("");
 }
 function renderProducts() {
-  const list = cfg.products.filter(p => filter === "all" || p.platform === filter);
+  const list = cfg.products.filter(p => filter === "all" || platforms(p).includes(filter));
   $("#products").innerHTML = list.map(p => `
     <article class="pcard" style="${colorVars(p)}" data-id="${esc(p.id)}" tabindex="0">
       <div class="art">${artFor(p)}<span class="badge ${isReleased(p) ? "ok" : ""} ${isNew(p) ? "new" : ""}">${isNew(p) ? "★ " + t("newVersion") : isReleased(p) ? "● " + t("released") : t("comingSoon")}</span>
         <button class="edit-fab" data-edit="${esc(p.id)}">✏️ ${t("edit")}</button>${iconHtml(p)}</div>
       <div class="pbody">
-        <div class="pcat">${esc(L(p.category))} · ${esc(p.platform)}</div>
+        <div class="pcat">${esc(L(p.category))} · ${esc(platforms(p).join(" + "))}</div>
         <h3>${esc(L(p.name))}</h3>${reviews.badge(p.id)}
         <div class="ptag">${esc(L(p.tagline))}</div>
         <p class="desc">${esc(L(p.description))}</p>
         <div class="fchips">${(L(p.features) || []).slice(0, 4).map(f => `<span>${esc(f)}</span>`).join("")}</div>
-        <div class="pfoot"><span class="meta">${p.version ? `${t("version")} <b>${esc(p.version)}</b>` : ""}${p.size ? ` · ${esc(p.size)}` : ""}</span>${dlBtn(p)}</div>
+        <div class="pfoot"><span class="meta">${companions(p).length ? `<b>${esc(p.platform)}</b> · ` : ""}${p.version ? `${t("version")} <b>${esc(p.version)}</b>` : ""}${p.size ? ` · ${esc(p.size)}` : ""}</span>${dlBtn(p)}</div>${compStrip(p)}
       </div>
     </article>`).join("") + `<button class="add-card" id="addCard">＋ ${t("addProduct")}</button>`;
 }
@@ -203,6 +218,7 @@ function openDetail(id) {
     </div>
     ${(p.files || []).length > 1 ? `<div class="files"><h4>${t("allFiles")}</h4>${p.files.map(f => `<div class="file"><span><b>${esc(f.name)}</b><small>${esc(f.size || "")}</small></span><a class="dl" href="${esc(safeUrl(f.url))}">⬇ ${t("download")}</a><code>SHA-256 ${esc(f.sha256 || "")}</code></div>`).join("")}</div>` : ""}
     ${p.sha256 ? `<div class="hash"><b>${t("sha")}</b><br>${esc(p.sha256)}</div>` : ""}
+    ${compDetail(p)}
     ${(p.history || [])[0]?.notes ? `<div class="whatsnew"><h4>✨ ${t("whatsNew")} · v${esc(p.history[0].version)}</h4><div class="mdbody">${md(p.history[0].notes)}</div></div>` : ""}
     ${(p.history || []).length > 1 ? `<div class="changelog"><h4>${t("changelog")}</h4>${p.history.slice(1, 9).map(h => `<div class="ver"><b>v${esc(h.version)}</b><span>${esc((h.date || "").slice(0, 10))}</span>${h.url ? `<a href="${esc(safeUrl(h.url))}">${t("download")}</a>` : ""}<div class="mdbody">${md(h.notes)}</div></div>`).join("")}</div>` : ""}`;
   openModal("#detailModal");
@@ -271,7 +287,9 @@ function renderPlist() {
     <div class="pitem" style="${colorVars(p)}"><span class="sw"></span>
       <div class="grow"><b>${esc(L(p.name))}</b><small>${esc(p.platform)} · ${isReleased(p) ? t("released") : t("comingSoon")}</small></div>
       <button data-move="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""}>↑</button><button data-move="${i}" data-dir="1" ${i === cfg.products.length - 1 ? "disabled" : ""}>↓</button>
-      <button data-edit="${esc(p.id)}">${t("edit")}</button>${repo() ? `<a class="pub" href="${esc(newReleaseUrl(p))}" target="_blank" rel="noopener" title="${t("publishNew")}">⬆</a>` : ""}</div>`).join("");
+      <button data-edit="${esc(p.id)}">${t("edit")}</button>${repo() ? `<a class="pub" href="${esc(newReleaseUrl(p))}" target="_blank" rel="noopener" title="${t("publishNew")}">⬆</a>` : ""}</div>${companions(p).map(c => `
+    <div class="pitem sub" style="${colorVars(p)}"><span class="sw"></span><div class="grow"><b>${esc(L(c.name))}</b><small>${esc(c.platform)}${c.version ? ` · ${esc(c.version)}` : ""}</small></div>
+      ${repo() ? `<a class="pub" href="${esc(newReleaseUrl(c))}" target="_blank" rel="noopener" title="${t("publishNew")}">⬆</a>` : ""}</div>`).join("")}`).join("");
 }
 
 /* ---------------- login ---------------- */
@@ -494,7 +512,7 @@ matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", applyTh
 /* ---------------- release manifests (updates/<id>.json, written by GitHub Actions) ---------------- */
 async function loadUpdates() {
   if (!/^https?:/.test(location.protocol)) return;
-  await Promise.all(cfg.products.map(async p => {
+  await Promise.all([...cfg.products, ...Object.values(COMPANIONS).flat()].map(async p => {
     try {
       const r = await fetch(`updates/${encodeURIComponent(p.id)}.json`, { cache: "no-cache" });
       if (!r.ok) return;

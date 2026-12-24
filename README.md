@@ -36,6 +36,7 @@
 ## 文件说明
 - `index.html` 首页；`assets/css/style.css` 样式
 - `assets/js/site-config.js` 网站内容（软件名称、介绍、颜色、照片、业主账号）
+- `assets/js/companions.js` 附属应用（如 MANGKHANG MOBILE，显示在 MANGKHANG 卡片里）；新版本用标签 `inventory-mobile-v<版本>` 发布
 - `assets/js/i18n.js` 界面文字（中文 / English / ไทย / ລາວ）
 - `assets/js/app.js` 网站功能
 - `assets/js/reviews.js` 客户评价；`firebase/firestore.rules` 评价数据库的安全规则
