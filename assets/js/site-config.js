@@ -21,6 +21,10 @@ window.SITE_CONFIG = {
     "email": "hello@ctxmanagement.com",
     "defaultLanguage": "zh",
     "githubRepo": "chanthavongkeomyxay-commits/ctx-management-website",
+    "reviews": {
+      "projectId": "ctx-management",
+      "apiKey": "AIzaSyB48eX_3zzw3KAawfHb-kqhZk2joBAQJEY"
+    },
     "appearance": {
       "theme": "dark",
       "accent1": "#6366f1",
