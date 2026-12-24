@@ -11,8 +11,8 @@ import vm from "node:vm";
 
 const read = f => fs.readFileSync(f, "utf8");
 const ctx = vm.createContext({ window: {} });
-for (const f of ["assets/js/site-config.js", "assets/js/i18n.js"]) vm.runInContext(read(f), ctx);
-const { SITE_CONFIG: cfg, I18N } = ctx.window;
+for (const f of ["assets/js/site-config.js", "assets/js/companions.js", "assets/js/i18n.js"]) vm.runInContext(read(f), ctx);
+const { SITE_CONFIG: cfg, CTX_COMPANIONS: COMPANIONS = {}, I18N } = ctx.window;
 const site = cfg.site;
 
 const SITE = (process.env.SITE_URL || "https://chanthavongkeomyxay-commits.github.io/ctx-management-website")
@@ -28,13 +28,15 @@ const abs = u => new URL(u, SITE).href;
 // "<" is escaped so that text from the config can never close the script element.
 const jsonLd = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
-const products = cfg.products.filter(p => /^[a-z0-9][a-z0-9-]*$/.test(p.id)).map(p => {
+const withRelease = p => {
   const f = `updates/${p.id}.json`;
   if (!fs.existsSync(f)) return p;
   const u = JSON.parse(read(f));
   if (!u.version || !u.url) return p;
   return { ...p, version: u.version, downloadUrl: u.url, size: u.size || p.size, sha256: u.sha256 || p.sha256, image: u.icon || p.image };
-});
+};
+const products = cfg.products.filter(p => /^[a-z0-9][a-z0-9-]*$/.test(p.id)).map(withRelease)
+  .map(p => ({ ...p, companions: (COMPANIONS[p.id] || []).map(withRelease) }));
 
 const homePath = l => (l === "zh" ? "" : `${l}/`);
 const appPath = (l, p) => `${homePath(l)}apps/${p.id}/`;
@@ -103,11 +105,12 @@ function homePage(l) {
 function appPage(l, p) {
   const name = L(p.name, l), category = L(p.category, l), desc = L(p.description, l);
   const pathFor = x => appPath(x, p);
+  const aliases = [p, ...p.companions].flatMap(x => x.aliases || []);
   const dl = safeUrl(p.downloadUrl);
   const home = homePath(l) || "./";
   const ld = {
     "@context": "https://schema.org", "@type": "SoftwareApplication",
-    name, alternateName: p.aliases || [], description: desc, url: SITE + pathFor(l), image: abs(icon(p)),
+    name, alternateName: aliases, description: desc, url: SITE + pathFor(l), image: abs(icon(p)),
     operatingSystem: p.requirements || p.platform,
     applicationCategory: { finance: "FinanceApplication", inventory: "BusinessApplication", restaurant: "BusinessApplication" }[p.kind] || "UtilitiesApplication",
     publisher,
@@ -139,7 +142,14 @@ function appPage(l, p) {
     <a class="btn ghost" href="${home}#software">${esc(t(l, "navProducts"))}</a></div>
   <ul class="flist">${list(p.features, l).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
   <div class="specs">${specs.map(([k, v]) => `<div>${esc(t(l, k))}<b>${esc(v || "—")}</b></div>`).join("")}</div>
-  ${p.aliases?.length ? `<p class="aka">${esc(t(l, "akaL"))}: ${esc(p.aliases.join(", "))}</p>` : ""}
+  ${p.companions.map(c => { const cdl = safeUrl(c.downloadUrl); return `<section class="comp-detail">
+    <div class="comp"><img class="comp-icon" src="${esc(icon(c))}" alt=""><div class="grow"><h2>${esc(L(c.name, l))}</h2><small>${esc(L(c.tagline, l))}</small></div>${cdl ? `<a class="dl" href="${esc(cdl)}">⬇ ${esc(t(l, "download"))}</a>` : ""}</div>
+    <p>${esc(L(c.description, l))}</p>
+    <ul class="flist">${list(c.features, l).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    <p class="comp-note">${esc(L(c.note, l))}</p>
+    <div class="specs">${[["platform", c.platform], ["version", c.version], ["size", c.size], ["requirements", c.requirements]].map(([k, v]) => `<div>${esc(t(l, k))}<b>${esc(v || "—")}</b></div>`).join("")}</div>
+  </section>`; }).join("")}
+  ${aliases.length ? `<p class="aka">${esc(t(l, "akaL"))}: ${esc(aliases.join(", "))}</p>` : ""}
 </main>
 <footer>${footLinks(l, pathFor)}</footer>
 </body>
