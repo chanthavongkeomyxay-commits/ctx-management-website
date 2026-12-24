@@ -2,6 +2,7 @@
  * 每款软件的宣传图（按软件 id 分组，按显示顺序排列）。
  * 单独存放，不放在 site-config.js 里，这样业主在设置面板点「发布」时不会覆盖它。
  * 每张图有两个文件：<src>-small.webp（480×853，列表用）和 <src>.webp（1080×1920，点开放大用）。
+ * 横图（电脑画面）加上 "wide": true，尺寸为 960×540 和 1920×1080。
  * alt 是图片说明：放大时显示在图片下方，也给搜索引擎和读屏软件使用。
  */
 window.CTX_SCREENSHOTS = {
@@ -24,6 +25,26 @@ window.CTX_SCREENSHOTS = {
     { "src": "assets/img/screenshots/my-money-reset/6-store", "alt": {
       "zh": "店铺模式：查看今天的销售、利润和库存", "en": "Store mode: today's sales, profit and stock",
       "th": "โหมดร้านค้า ดูยอดขาย กำไร และสต็อกของวันนี้", "lo": "ໂໝດຮ້ານຄ້າ ເບິ່ງຍອດຂາຍ ກຳໄລ ແລະສະຕັອກຂອງມື້ນີ້" } }
+  ],
+  "inventory": [
+    { "src": "assets/img/screenshots/inventory/1-one-app", "wide": true, "alt": {
+      "zh": "一个应用管好整家店：销售、库存、发货和报表", "en": "One app runs the whole shop: sales, stock, shipping and reports",
+      "th": "แอปเดียวบริหารร้านได้ครบ ขาย สต็อก จัดส่ง และรายงาน", "lo": "ແອັບດຽວບໍລິຫານຮ້ານໄດ້ຄົບ ຂາຍ ສະຕັອກ ຈັດສົ່ງ ແລະລາຍງານ" } },
+    { "src": "assets/img/screenshots/inventory/2-sales-window", "wide": true, "alt": {
+      "zh": "点一下加入商品，颜色和尺码在同一个窗口选择", "en": "Tap to add products, with colors and sizes in one window",
+      "th": "กดเพิ่มสินค้า ขายไวทันใจ เลือกสีและไซส์ในหน้าเดียว", "lo": "ກົດເພີ່ມສິນຄ້າ ຂາຍໄວທັນໃຈ ເລືອກສີ ແລະຂະໜາດໃນໜ້າດຽວ" } },
+    { "src": "assets/img/screenshots/inventory/3-barcodes", "wide": true, "alt": {
+      "zh": "每个颜色和尺码都有自己的条码，可打印标签", "en": "Every color and size gets its own barcode, ready to print as labels",
+      "th": "ทุกสี ทุกไซส์ มีบาร์โค้ดของตัวเอง พิมพ์สติกเกอร์ได้", "lo": "ທຸກສີ ທຸກຂະໜາດ ມີບາໂຄດຂອງຕົນເອງ ພິມສະຕິກເກີໄດ້" } },
+    { "src": "assets/img/screenshots/inventory/4-scan-sell-phone", "wide": true, "alt": {
+      "zh": "MANGKHANG MOBILE：用手机扫码、销售、开收据", "en": "MANGKHANG MOBILE: scan, sell and give receipts from your phone",
+      "th": "MANGKHANG MOBILE สแกน ขาย และออกใบเสร็จด้วยมือถือ", "lo": "MANGKHANG MOBILE ສະແກນ ຂາຍ ແລະອອກໃບຮັບເງິນດ້ວຍມືຖື" } },
+    { "src": "assets/img/screenshots/inventory/5-phone-to-computer", "wide": true, "alt": {
+      "zh": "手机扫码，商品直接出现在电脑的销售窗口", "en": "Scan on the phone and the items appear on the computer",
+      "th": "สแกนที่มือถือ สินค้าขึ้นที่คอมพิวเตอร์", "lo": "ສະແກນທີ່ມືຖື ສິນຄ້າຂຶ້ນທີ່ຄອມພິວເຕີ" } },
+    { "src": "assets/img/screenshots/inventory/6-track-profit", "wide": true, "alt": {
+      "zh": "跟踪包裹和货到付款，每天看清利润", "en": "Track parcels and COD payments, and know your profit every day",
+      "th": "ติดตามพัสดุและเงิน COD รู้กำไรทุกวัน", "lo": "ຕິດຕາມພັດສະດຸ ແລະເງິນ COD ຮູ້ກຳໄລທຸກວັນ" } }
   ],
   "restaurant": [
     { "src": "assets/img/screenshots/restaurant/1-scan-qr-order", "alt": {

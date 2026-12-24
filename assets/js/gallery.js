@@ -19,9 +19,9 @@ const update = () => {
 
 function open(links, start) {
   track.replaceChildren(...links.map((a, i) => {
-    const fig = document.createElement("figure"), img = document.createElement("img"), cap = document.createElement("figcaption");
-    img.loading = i === start ? "eager" : "lazy"; img.src = a.href; img.alt = ""; img.width = 1080; img.height = 1920;
-    cap.textContent = `${i + 1}/${links.length} · ${a.querySelector("img").alt}`;
+    const fig = document.createElement("figure"), thumb = a.querySelector("img"), img = document.createElement("img"), cap = document.createElement("figcaption");
+    img.loading = i === start ? "eager" : "lazy"; img.src = a.href; img.alt = ""; img.width = thumb.getAttribute("width"); img.height = thumb.getAttribute("height");
+    cap.textContent = `${i + 1}/${links.length} · ${thumb.alt}`;
     fig.append(img, cap);
     return fig;
   }));

@@ -37,7 +37,7 @@
 - `index.html` 首页；`assets/css/style.css` 样式
 - `assets/js/site-config.js` 网站内容（软件名称、介绍、颜色、照片、业主账号）
 - `assets/js/companions.js` 附属应用（如 MANGKHANG MOBILE，显示在 MANGKHANG 卡片里）；新版本用标签 `inventory-mobile-v<版本>` 发布
-- `assets/js/screenshots.js` 每款软件的宣传图和说明；图片在 `assets/img/screenshots/<软件id>/`，每张两个文件：`名称.webp`（1080×1920）和 `名称-small.webp`（480×853）
+- `assets/js/screenshots.js` 每款软件的宣传图和说明；图片在 `assets/img/screenshots/<软件id>/`，每张两个文件：`名称.webp`（1080×1920）和 `名称-small.webp`（480×853）；横图加 `"wide": true`，尺寸为 1920×1080 和 960×540
 - `assets/js/gallery.js` 点击宣传图放大查看
 - `assets/js/i18n.js` 界面文字（中文 / English / ไทย / ລາວ）
 - `assets/js/app.js` 网站功能
