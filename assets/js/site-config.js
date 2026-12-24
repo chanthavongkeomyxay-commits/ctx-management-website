@@ -1,30 +1,14 @@
 /*
- * CTX Management 网站内容配置
- * ------------------------------------------------------------
- * 业主可以直接修改这个文件，或在网站上「业主登录 → 设置模式」里修改，
- * 然后点「导出配置文件」，用下载的 site-config.js 覆盖本文件再重新上传网站。
+ * CTX Management 网站内容配置（由设置模式发布 2026-12-22）
+ * 业主在网站「登记 → 设置 → 发布」修改后会自动更新这个文件。
  */
 window.SITE_CONFIG = {
   "site": {
     "name": "CTX Management",
     "logoText": "CTX",
-    "aliases": [
-      "CTX",
-      "CTX Software",
-      "CTXManagement",
-      "ซีทีเอ็กซ์"
-    ],
-    "googleVerification": [
-      "eYczSfkB8suimqGkzrcwVtPzUbGdeRfYP3Sf_yftIE4",
-      "TTZ9A4lvX33PgnB9LBrnDmPKA25OFzThjl_E6CZCKog"
-    ],
     "email": "hello@ctxmanagement.com",
     "defaultLanguage": "zh",
     "githubRepo": "chanthavongkeomyxay-commits/ctx-management-website",
-    "reviews": {
-      "projectId": "ctx-management",
-      "apiKey": "AIzaSyB48eX_3zzw3KAawfHb-kqhZk2joBAQJEY"
-    },
     "appearance": {
       "theme": "dark",
       "accent1": "#6366f1",
@@ -53,20 +37,19 @@ window.SITE_CONFIG = {
         "zh": "我们的目标是让每个人都能享受使用我们的软件，无论是在生活、工作还是经商中，一切顺畅不卡顿、轻松管理，为每一位客户创造可持续的发展与财富。",
         "en": "Our goal is for everyone to enjoy using our apps in daily life, at work and in business: everything runs smoothly without a hitch and is easy to manage, building lasting stability and prosperity for every customer."
       }
+    },
+    "reviews": {
+      "projectId": "ctx-management",
+      "apiKey": "AIzaSyB48eX_3zzw3KAawfHb-kqhZk2joBAQJEY"
     }
   },
   "owner": {
     "emailHash": "6f31311ab893e6651708716a9ff446f63887ab2835391299286378b2be69f31a",
-    "passwordHash": ""
+    "passwordHash": "74bbdfec2a2af019e142731dc9ed9d5aa688ec4323b64070316445f66ddc59be"
   },
   "products": [
     {
       "id": "my-money-reset",
-      "aliases": [
-        "MMR",
-        "MyMoneyReset",
-        "Money Reset"
-      ],
       "photo": "https://images.unsplash.com/photo-1633158829585-23ba8f7c8caf?auto=format&fit=crop&w=1000&q=70",
       "kind": "finance",
       "image": "assets/img/my-money-reset.png",
@@ -152,20 +135,17 @@ window.SITE_CONFIG = {
     },
     {
       "id": "inventory",
-      "aliases": [
-        "Mang Khang"
-      ],
       "photo": "https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&fit=crop&w=1000&q=70",
       "kind": "inventory",
-      "image": "assets/img/mangkhang.png",
-      "color1": "#f59e0b",
-      "color2": "#f97316",
+      "image": "updates/icons/inventory.png",
+      "color1": "#0000ff",
+      "color2": "#00ffff",
       "platform": "Windows",
-      "version": "",
-      "size": "",
-      "status": "soon",
-      "downloadUrl": "",
-      "sha256": "",
+      "version": "4.8.2",
+      "size": "109.9 MB",
+      "status": "released",
+      "downloadUrl": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/inventory-v/MANGKHANG-4.8.2-win-x64.zip",
+      "sha256": "f6e21151f7072fc938ffa6ec289f7aff8d1c894025770451dcdff29b8df107c6",
       "requirements": "Windows 10 / 11",
       "name": {
         "zh": "MANGKHANG",
@@ -228,20 +208,17 @@ window.SITE_CONFIG = {
     },
     {
       "id": "restaurant",
-      "aliases": [
-        "Mang Khang Restaurant"
-      ],
       "photo": "https://images.unsplash.com/photo-1778795165220-954068f205c6?auto=format&fit=crop&w=1000&q=70",
       "kind": "restaurant",
-      "image": "assets/img/mangkhang-restaurant.png",
+      "image": "updates/icons/restaurant.png",
       "color1": "#f43f5e",
       "color2": "#a855f7",
       "platform": "Android",
-      "version": "",
-      "size": "",
-      "status": "soon",
-      "downloadUrl": "",
-      "sha256": "",
+      "version": "0.9.0",
+      "size": "0.9 MB",
+      "status": "released",
+      "downloadUrl": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/restaurant-v/mangkhang-food.apk",
+      "sha256": "65fc3672fa714ff5aceb216430a827edd7ac2359ba0846a1c485854792d09a55",
       "requirements": "Android 7.0+",
       "name": {
         "zh": "MANGKHANG RESTAURANT",
@@ -303,5 +280,5 @@ window.SITE_CONFIG = {
       }
     }
   ],
-  "updatedAt": "2026-12-22T13:24:27Z"
+  "updatedAt": "2026-12-22T13:28:39.193Z"
 };
