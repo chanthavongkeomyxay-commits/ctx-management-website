@@ -15,9 +15,9 @@ const HAPPY = 4; // 4 and 5 stars count as satisfied, 1 to 3 as not satisfied
 const MAX_ALL = 5000;
 const PAGE = 20, MAX_PUBLIC = 300, CACHE = "ctx-reviews-cache", CACHE_MS = 5 * 60e3, AUTH = "ctx-reviews-auth", MINE = "ctx-my-reviews";
 let ui, items = [], shown = PAGE, status = "idle", app = "all", loadedFor = "";
-let auth = null, inbox = null, ownerView = "summary";
+let auth = null, inbox = null, ownerView = "summary", afterLogin = "";
 let all = null, sumApp = "all", period = "day", expanded = {};
-try { auth = JSON.parse(sessionStorage.getItem(AUTH)); } catch (e) {}
+try { auth = JSON.parse(localStorage.getItem(AUTH)); } catch (e) {}
 
 const conf = () => { const c = ui.cfg().site.reviews; return c && c.projectId && c.apiKey ? c : null; };
 const products = () => ui.cfg().products;
@@ -47,7 +47,8 @@ async function query(collection, { limit, after, token }) {
 const newId = () => [...crypto.getRandomValues(new Uint8Array(20))].map(b => "abcdefghijklmnopqrstuvwxyz234567"[b % 32]).join("");
 
 /* ---------------- owner sign-in (Firebase Authentication) ---------------- */
-function setAuth(a) { auth = a; a ? sessionStorage.setItem(AUTH, JSON.stringify(a)) : sessionStorage.removeItem(AUTH); }
+// Kept until the owner signs out, so the password is typed once per device.
+function setAuth(a) { auth = a; a ? localStorage.setItem(AUTH, JSON.stringify(a)) : localStorage.removeItem(AUTH); }
 async function signIn(email, password) {
   const j = await api("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword", { email, password, returnSecureToken: true });
   setAuth({ token: j.idToken, refresh: j.refreshToken, exp: Date.now() + j.expiresIn * 1000 });
@@ -175,22 +176,22 @@ async function submit(e) {
 function renderOwner() {
   const el = $("#rvOwner"), { t } = ui;
   if (!conf()) return void (el.innerHTML = `<div class="note">${t("rvNotSet")}</div>`);
-  if (!auth) {
-    // Re-rendering must not wipe what the owner is typing.
-    if ($("#rvLogin")?.dataset.lang === ui.lang()) return;
-    return void (el.innerHTML = `<form id="rvLogin" data-lang="${ui.lang()}"><div class="note">${t("rvLoginHint")}</div>
+  // Public reviews and their summary need no sign-in; the inbox, approving and deleting do.
+  const login = !auth && ownerView === "inbox";
+  // Re-rendering must not wipe what the owner is typing.
+  if (login && $("#rvLogin")?.dataset.lang === ui.lang()) return;
+  const loginForm = () => `<form id="rvLogin" data-lang="${ui.lang()}"><div class="note">${t("rvLoginHint")}</div>
       <label class="f" for="rvEmail">${t("ownerEmailL")}</label><input class="in" type="email" id="rvEmail" autocomplete="username" required>
       <label class="f" for="rvPw">${t("rvFbPw")}</label><input class="in" type="password" id="rvPw" autocomplete="current-password" required>
-      <div class="err" role="alert"></div><div class="formbtns"><button class="sbtn pri">${t("login")}</button></div></form>`);
-  }
-  if (!inbox) { inbox = { state: "loading", list: [] }; loadInbox(); }
-  if (!all) { all = { state: "loading", list: [] }; loadAll(); }
-  const list = ownerView === "inbox" ? inbox.list : items;
+      <div class="err" role="alert"></div><div class="formbtns"><button class="sbtn pri">${t("login")}</button></div></form>`;
+  if (auth && !inbox) { inbox = { state: "loading", list: [] }; loadInbox(); }
+  if (auth && !all) { all = { state: "loading", list: [] }; loadAll(); }
+  const list = ownerView !== "inbox" ? items : inbox?.list || [];
   const btn = (act, r, cls) => `<button class="sbtn ${cls}" data-rv-act="${act}" data-id="${ui.esc(r.id)}">${t({ approve: "rvApprove", reject: "del", remove: "rvRemove" }[act])}</button>`;
-  el.innerHTML = `<div class="seg rv-views"><button data-rv-view="summary" class="${ownerView === "summary" ? "active" : ""}">${t("rvSummaryTab")}</button><button data-rv-view="inbox" class="${ownerView === "inbox" ? "active" : ""}">${t("rvPending")} (${inbox.list.length}${inbox.list.length === 100 ? "+" : ""})</button><button data-rv-view="live" class="${ownerView === "live" ? "active" : ""}">${t("rvLive")}</button></div>
-    ${ownerView === "summary" ? summaryHtml() : `${ownerView === "inbox" ? `<div class="note">${t("rvOwnerHint")}</div>` : ""}<div class="rv-owner-list">${list.map(r => card(r, `<div class="formbtns">${ownerView === "inbox" ? btn("reject", r, "danger") + btn("approve", r, "pri") : btn("remove", r, "danger")}</div>`)).join("")
+  el.innerHTML = `<div class="seg rv-views"><button data-rv-view="summary" class="${ownerView === "summary" ? "active" : ""}">${t("rvSummaryTab")}</button><button data-rv-view="inbox" class="${ownerView === "inbox" ? "active" : ""}">${t("rvPending")}${auth ? ` (${inbox.list.length}${inbox.list.length === 100 ? "+" : ""})` : " 🔒"}</button><button data-rv-view="live" class="${ownerView === "live" ? "active" : ""}">${t("rvLive")}</button></div>
+    ${login ? loginForm() : ownerView === "summary" ? summaryHtml() : `${ownerView === "inbox" ? `<div class="note">${t("rvOwnerHint")}</div>` : ""}<div class="rv-owner-list">${list.map(r => card(r, `<div class="formbtns">${ownerView === "inbox" ? btn("reject", r, "danger") + btn("approve", r, "pri") : btn("remove", r, "danger")}</div>`)).join("")
       || `<div class="rv-empty">${t(ownerView === "inbox" ? { error: "rvLoadFail", loading: "rvLoading" }[inbox.state] || "rvNoPending" : "rvEmpty")}</div>`}</div>`}
-    <div class="formbtns"><button class="sbtn" data-rv-act="reload">↻ ${t("rvReload")}</button><button class="sbtn" data-rv-act="signout">${t("logout")}</button></div>`;
+    <div class="formbtns"><button class="sbtn" data-rv-act="reload">↻ ${t("rvReload")}</button>${auth ? `<button class="sbtn" data-rv-act="signout">${t("logout")}</button>` : ""}</div>`;
 }
 function ownerFail(e) {
   // 400 comes from a refresh token that is no longer valid.
@@ -232,8 +233,9 @@ function periods(list) {
   const count = {}; list.forEach(r => { const k = KEY[period](new Date(r.createdAt)); count[k] = (count[k] || 0) + 1; });
   return Array.from({ length: n }, (_, i) => ({ label: at(i).toLocaleDateString(LOCALE[ui.lang()], fmt), n: count[KEY[period](at(i))] || 0 }));
 }
+const summaryData = () => auth ? all : { state: status, list: items };
 function summaryHtml() {
-  const { t, esc, L } = ui;
+  const { t, esc, L } = ui, all = summaryData();
   if (all.state !== "ready") return `<div class="rv-empty">${t(all.state === "error" ? "rvLoadFail" : "rvLoading")}</div>`;
   const known = all.list.filter(r => product(r.app));
   if (sumApp !== "all" && !product(sumApp)) sumApp = "all";
@@ -290,7 +292,7 @@ function init(api) {
   document.addEventListener("click", e => {
     const w = e.target.closest("[data-review]"); if (w) return openForm(w.dataset.review);
     const f = e.target.closest("[data-rv-app]"); if (f) { app = f.dataset.rvApp; return render(); }
-    const v = e.target.closest("[data-rv-view]"); if (v) { ownerView = v.dataset.rvView; return renderOwner(); }
+    const v = e.target.closest("[data-rv-view]"); if (v) { afterLogin = ""; ownerView = v.dataset.rvView; return renderOwner(); }
     const s = e.target.closest("[data-rv-sum]"); if (s) { sumApp = s.dataset.rvSum; expanded = {}; return renderOwner(); }
     const q = e.target.closest("[data-rv-period]"); if (q) { period = q.dataset.rvPeriod; return renderOwner(); }
     const m = e.target.closest("[data-rv-more-said]"); if (m) { const k = m.dataset.rvMoreSaid; expanded[k] = !expanded[k]; return renderOwner(); }
@@ -298,6 +300,7 @@ function init(api) {
     const k = a.dataset.rvAct;
     if (k === "signout") return signOut();
     if (k === "reload") { inbox = all = null; sessionStorage.removeItem(CACHE); return load(); }
+    if (!auth) { afterLogin = ownerView; ownerView = "inbox"; return renderOwner(); }
     a.disabled = true; act(k, a.dataset.id).finally(() => a.disabled = false);
   });
   $("#rvMore").addEventListener("click", loadMore);
@@ -305,7 +308,7 @@ function init(api) {
   $("#rvOwner").addEventListener("submit", async e => {
     e.preventDefault();
     const err = $(".err", e.target), btn = $("button", e.target); err.textContent = ""; btn.disabled = true;
-    try { await signIn($("#rvEmail").value.trim(), $("#rvPw").value); renderOwner(); }
+    try { await signIn($("#rvEmail").value.trim(), $("#rvPw").value); ownerView = afterLogin || ownerView; afterLogin = ""; renderOwner(); }
     catch (x) { err.textContent = ui.t(x.status === 400 ? "errPw" : "rvLoadFail"); btn.disabled = false; }
   });
   return { render, badge, writeBtn, signOut };
