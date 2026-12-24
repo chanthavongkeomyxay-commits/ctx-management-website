@@ -3,19 +3,21 @@ rules_version = '2';
 // Replace OWNER_EMAIL first, and create that user in Authentication BEFORE publishing the rules.
 //   inbox   : new reviews. Anyone may add a valid one, only the owner can read them.
 //   reviews : reviews the owner approved. Public.
-//   stats   : star and "what I like" totals per app. Public.
+//   stats   : star, like and dislike totals per app. Public.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner() {
       return request.auth != null && request.auth.token.get('email', '') == 'OWNER_EMAIL';
     }
     function validReview(d) {
-      return d.keys().hasOnly(['app', 'stars', 'likes', 'text', 'name', 'lang', 'createdAt'])
-        && d.keys().hasAll(['app', 'stars', 'likes', 'text', 'name', 'lang', 'createdAt'])
+      return d.keys().hasOnly(['app', 'stars', 'likes', 'dislikes', 'text', 'name', 'lang', 'createdAt'])
+        && d.keys().hasAll(['app', 'stars', 'likes', 'dislikes', 'text', 'name', 'lang', 'createdAt'])
         && d.app is string && d.app.matches('^[a-z0-9][a-z0-9-]{0,59}$')
         && d.stars is int && d.stars >= 1 && d.stars <= 5
         && d.likes is list && d.likes.size() <= 6
         && d.likes.hasOnly(['easy', 'design', 'speed', 'features', 'reliable', 'languages'])
+        && d.dislikes is list && d.dislikes.size() <= 6
+        && d.dislikes.hasOnly(['hard', 'ugly', 'slow', 'missing', 'bugs', 'nolang'])
         && d.text is string && d.text.size() <= 1000
         && d.name is string && d.name.size() <= 40
         && d.lang in ['zh', 'en', 'th', 'lo']

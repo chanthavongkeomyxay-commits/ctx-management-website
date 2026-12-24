@@ -522,7 +522,7 @@ async function loadFreshConfig() {
 }
 
 const reviews = window.CTXReviews.init({
-  cfg: () => cfg, lang: () => lang, t, L, esc, toast, openModal, closeModals, colorVars, isReleased,
+  cfg: () => cfg, lang: () => lang, t, L, esc, toast, openModal, closeModals, colorVars, iconHtml, isReleased,
   refresh: () => { renderProducts(); reviews.render(); },
 });
 applyTheme(); renderAll(); refreshOwnerUI();
