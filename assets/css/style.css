@@ -285,3 +285,49 @@ body.no-glow .pcard .app-icon{box-shadow:0 10px 24px #0005}
 .app-page .flist{margin:34px 0}
 .app-page .specs{padding:0}
 .app-page .aka{margin-top:24px;color:var(--muted);font-size:13px}
+
+/* ---------- reviews ---------- */
+[data-reviews][hidden]{display:none}
+.stars{display:inline-block;position:relative;font-size:18px;line-height:1;letter-spacing:2px;color:color-mix(in srgb,var(--muted) 45%,transparent);white-space:nowrap}
+.stars:before{content:"★★★★★"}
+.stars:after{content:"★★★★★";position:absolute;left:0;top:0;width:var(--v);overflow:hidden;color:#f5b301}
+.rating{display:flex;align-items:center;gap:7px;font-size:13px;margin:2px 0 6px}
+.rating .stars{font-size:15px}.rating span:last-child{color:var(--muted)}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.rv-grid{display:grid;grid-template-columns:320px 1fr;gap:26px;align-items:start}
+.rv-summary{padding:26px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);position:sticky;top:92px}
+.rv-summary h3{font-size:15px;margin:20px 0 10px}
+.rv-summary .fchips,.rv .fchips{--c1:var(--brand1);margin:0}
+.rv-score{display:flex;align-items:center;gap:16px}
+.rv-score b{font-size:54px;line-height:1;font-weight:900}
+.rv-score small{display:block;color:var(--muted);margin-top:4px}
+.rv-bars{margin-top:18px;display:grid;gap:6px;font-size:12px;color:var(--muted)}
+.rv-bars div{display:grid;grid-template-columns:26px 1fr 28px;gap:8px;align-items:center}
+.rv-bars div span:last-child{text-align:right}
+.rv-bars i{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.rv-bars u{display:block;height:100%;border-radius:4px;background:#f5b301}
+.rv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.rv{padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;min-width:0}
+.rv-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.rv p{margin:0;font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
+.rv-by{margin-top:auto;font-size:13px;display:flex;flex-wrap:wrap;gap:2px 10px;overflow-wrap:anywhere}
+.rv-by span{color:var(--c1,var(--muted));font-weight:700}
+.rv .formbtns{margin-top:0}
+.rv-empty{grid-column:1/-1;padding:44px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+.rv-more{display:block;margin:20px auto 0}.rv-more[hidden]{display:none}
+.rv-owner-list{display:grid;gap:12px;margin-top:14px}
+.sheet.review{width:min(560px,100%)}
+#reviewForm fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
+legend.f{font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 6px;padding:0}
+.starpick{display:flex;gap:4px}
+.starpick label{font-size:42px;line-height:1;padding:2px 4px;cursor:pointer;color:color-mix(in srgb,var(--muted) 45%,transparent);border-radius:10px;position:relative}
+.starpick input,.likepick input{position:absolute;opacity:0;width:1px;height:1px}
+.starpick label:has(input:checked),.starpick label:has(~ label input:checked){color:#f5b301}
+.starpick label:focus-within,.likepick input:focus-visible+span{outline:2px solid var(--brand1);outline-offset:2px}
+.likepick{display:flex;flex-wrap:wrap;gap:8px}
+.likepick label{position:relative;cursor:pointer}
+.likepick span{display:block;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.likepick input:checked+span{background:var(--brand1);border-color:transparent;color:#fff}
+.rv-trap{position:absolute;left:-9999px;width:1px;height:1px}
+.rv-thanks{text-align:center;padding:30px 0}.rv-thanks>div{font-size:48px}
+@media(max-width:900px){.rv-grid{grid-template-columns:1fr}.rv-summary{position:static}}

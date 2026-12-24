@@ -22,6 +22,7 @@
     <a class="brand" href="#top"><span class="logo" id="logoText">CTX</span><span class="bn" id="siteName">CTX Management</span></a>
     <nav class="navlinks">
       <a href="#software" data-i18n="navProducts">软件产品</a>
+      <a href="#reviews" data-reviews hidden data-i18n="navReviews">客户评价</a>
       <a href="#about" data-i18n="navAbout">关于我们</a>
       <a href="#install" data-i18n="navInstall">安装说明</a>
       <a href="#contact" data-i18n="navContact">联系我们</a>
@@ -66,6 +67,22 @@
       </div>
       <div class="filters" id="filters"></div>
       <div class="products" id="products"></div>
+    </div>
+  </section>
+
+  <section id="reviews" data-reviews hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" data-i18n="rvEyebrow">REVIEWS</div>
+        <h2 data-i18n="rvTitle">客户怎么说</h2>
+        <p data-i18n="rvIntro">用过我们的软件吗？给个星，告诉我们你喜欢什么、用起来感觉如何。</p>
+      </div>
+      <div class="filters" id="rvFilters"></div>
+      <div class="rv-grid">
+        <aside class="rv-summary" id="rvSummary"></aside>
+        <div><div class="rv-list" id="rvList" aria-live="polite"></div>
+          <button type="button" class="sbtn rv-more" id="rvMore" data-i18n="rvMoreBtn" hidden>查看更多</button></div>
+      </div>
     </div>
   </section>
 
@@ -130,6 +147,9 @@
 <!-- 产品详情 -->
 <div class="modal" id="detailModal"><div class="sheet" id="detailSheet"></div></div>
 
+<!-- 写评价 -->
+<div class="modal" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="rvFormTitle"><div class="sheet review"><button class="icon-btn close" data-close aria-label="Close">✕</button><form class="form" id="reviewForm" novalidate></form></div></div>
+
 <!-- 业主登录 -->
 <div class="modal" id="loginModal">
   <div class="sheet small">
@@ -162,6 +182,7 @@
     <button class="tab owner-only" data-pane="paneLook" data-i18n="tabLook" hidden>外观</button>
     <button class="tab owner-only" data-pane="paneSite" data-i18n="tabSite" hidden>网站资料</button>
     <button class="tab owner-only" data-pane="paneProducts" data-i18n="tabProducts" hidden>产品管理</button>
+    <button class="tab owner-only" data-pane="paneReviews" data-i18n="tabReviews" hidden>客户评价</button>
     <button class="tab owner-only" data-pane="panePublish" data-i18n="tabPublish" hidden>发布 / 安全</button>
   </div>
   <div class="drawer-body">
@@ -219,6 +240,8 @@
       <div class="formbtns"><button class="sbtn pri" id="addProduct">＋ <span data-i18n="addProduct">添加软件</span></button></div>
     </div>
 
+    <div class="pane" id="paneReviews"><div id="rvOwner"></div></div>
+
     <div class="pane" id="panePublish">
       <label class="f" data-i18n="publishTitle">发布网站</label>
       <div class="pubstate" id="pubState"></div>
@@ -255,6 +278,7 @@
 
 <script src="assets/js/site-config.js"></script>
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/reviews.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
