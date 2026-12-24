@@ -149,7 +149,7 @@ const compDetail = p => companions(p).map(c => `<section class="comp-detail">
 
 /* ---------------- screenshots (see screenshots.js; gallery.js opens them full screen) ---------------- */
 const SHOTS = window.CTX_SCREENSHOTS || {};
-const shotStrip = p => SHOTS[p.id]?.length ? `<div class="shots" data-stop>${SHOTS[p.id].map(s => `<a href="${esc(s.src)}.webp"><img src="${esc(s.src)}-small.webp" alt="${esc(L(s.alt))}" width="480" height="853" loading="lazy"></a>`).join("")}</div>` : "";
+const shotStrip = p => SHOTS[p.id]?.length ? `<div class="shots" data-stop>${SHOTS[p.id].map(s => `<a href="${esc(s.src)}.webp"${s.wide ? ' class="wide"' : ""}><img src="${esc(s.src)}-small.webp" alt="${esc(L(s.alt))}" ${s.wide ? 'width="960" height="540"' : 'width="480" height="853"'} loading="lazy"></a>`).join("")}</div>` : "";
 const shotBlock = p => shotStrip(p) && `<section class="shots-block"><h4>${t("screenshots")}</h4>${shotStrip(p)}</section>`;
 
 /* ---------------- rendering ---------------- */

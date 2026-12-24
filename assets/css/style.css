@@ -409,6 +409,9 @@ legend.f{font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 6px;pad
 .app-page .shots-block{margin:34px 0}
 .app-page .shots-block .shots a{width:220px}
 @media(max-width:560px){.shots-block .shots a,.app-page .shots-block .shots a{width:62vw;max-width:240px}}
+.shots a.wide{width:290px}
+.shots a.wide img{aspect-ratio:16/9}
+.shots-block .shots a.wide,.app-page .shots-block .shots a.wide{width:min(460px,78vw);max-width:none}
 .lightbox{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#02040af2;color:#fff;overflow:hidden}
 .lightbox::backdrop{background:#02040a}
 .lb-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
@@ -421,3 +424,4 @@ legend.f{font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 6px;pad
 .lb-close{right:12px;top:12px}
 .lb-prev,.lb-next{top:50%;transform:translateY(-50%);font-size:30px;line-height:1}
 .lb-prev{left:12px}.lb-next{right:12px}
+@media(hover:none) and (pointer:coarse){.lb-prev,.lb-next{display:none}} /* touch screens swipe; the arrows would cover the picture */

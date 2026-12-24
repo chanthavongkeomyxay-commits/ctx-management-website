@@ -142,7 +142,7 @@ function appPage(l, p) {
   <p class="lead">${esc(desc)}</p>
   <div class="actions">${dl ? `<a class="dl" href="${esc(dl)}">⬇ ${esc(t(l, "download"))}</a>` : `<span class="dl" aria-disabled="true">${esc(t(l, "comingSoon"))}</span>`}
     <a class="btn ghost" href="${home}#software">${esc(t(l, "navProducts"))}</a></div>
-  ${shots.length ? `<section class="shots-block"><h2>${esc(t(l, "screenshots"))}</h2><div class="shots">${shots.map(s => `<a href="${esc(s.src)}.webp"><img src="${esc(s.src)}-small.webp" alt="${esc(L(s.alt, l))}" width="480" height="853" loading="lazy"></a>`).join("")}</div></section>` : ""}
+  ${shots.length ? `<section class="shots-block"><h2>${esc(t(l, "screenshots"))}</h2><div class="shots">${shots.map(s => `<a href="${esc(s.src)}.webp"${s.wide ? ' class="wide"' : ""}><img src="${esc(s.src)}-small.webp" alt="${esc(L(s.alt, l))}" ${s.wide ? 'width="960" height="540"' : 'width="480" height="853"'} loading="lazy"></a>`).join("")}</div></section>` : ""}
   <ul class="flist">${list(p.features, l).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
   <div class="specs">${specs.map(([k, v]) => `<div>${esc(t(l, k))}<b>${esc(v || "—")}</b></div>`).join("")}</div>
   ${p.companions.map(c => { const cdl = safeUrl(c.downloadUrl); return `<section class="comp-detail">
