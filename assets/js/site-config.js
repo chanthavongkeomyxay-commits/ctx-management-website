@@ -1,8 +1,6 @@
 /*
- * CTX Management 网站内容配置
- * ------------------------------------------------------------
- * 业主可以直接修改这个文件，或在网站上「业主登录 → 设置模式」里修改，
- * 然后点「导出配置文件」，用下载的 site-config.js 覆盖本文件再重新上传网站。
+ * CTX Management 网站内容配置（由设置模式发布 2026-12-24）
+ * 业主在网站「登记 → 设置 → 发布」修改后会自动更新这个文件。
  */
 window.SITE_CONFIG = {
   "site": {
@@ -57,7 +55,7 @@ window.SITE_CONFIG = {
   },
   "owner": {
     "emailHash": "6f31311ab893e6651708716a9ff446f63887ab2835391299286378b2be69f31a",
-    "passwordHash": ""
+    "passwordHash": "4d17a09ee16de271efedbbca77137d1b793eaaf69bec8ef7b3a3ede0a6fd7fdb"
   },
   "products": [
     {
@@ -157,15 +155,15 @@ window.SITE_CONFIG = {
       ],
       "photo": "https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&fit=crop&w=1000&q=70",
       "kind": "inventory",
-      "image": "assets/img/mangkhang.png",
+      "image": "updates/icons/inventory.png",
       "color1": "#f59e0b",
       "color2": "#f97316",
       "platform": "Windows",
-      "version": "",
-      "size": "",
-      "status": "soon",
-      "downloadUrl": "",
-      "sha256": "",
+      "version": "4.8.2",
+      "size": "109.9 MB",
+      "status": "released",
+      "downloadUrl": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/inventory-v/MANGKHANG-4.8.2-win-x64.zip",
+      "sha256": "f6e21151f7072fc938ffa6ec289f7aff8d1c894025770451dcdff29b8df107c6",
       "requirements": "Windows 10 / 11",
       "name": {
         "zh": "MANGKHANG",
@@ -233,15 +231,15 @@ window.SITE_CONFIG = {
       ],
       "photo": "https://images.unsplash.com/photo-1778795165220-954068f205c6?auto=format&fit=crop&w=1000&q=70",
       "kind": "restaurant",
-      "image": "assets/img/mangkhang-restaurant.png",
+      "image": "updates/icons/restaurant.png",
       "color1": "#f43f5e",
       "color2": "#a855f7",
       "platform": "Android",
-      "version": "",
-      "size": "",
-      "status": "soon",
-      "downloadUrl": "",
-      "sha256": "",
+      "version": "0.9.0",
+      "size": "0.9 MB",
+      "status": "released",
+      "downloadUrl": "https://github.com/chanthavongkeomyxay-commits/ctx-management-website/releases/download/restaurant-v/mangkhang-food.apk",
+      "sha256": "65fc3672fa714ff5aceb216430a827edd7ac2359ba0846a1c485854792d09a55",
       "requirements": "Android 7.0+",
       "name": {
         "zh": "MANGKHANG RESTAURANT",
@@ -303,5 +301,5 @@ window.SITE_CONFIG = {
       }
     }
   ],
-  "updatedAt": "2026-12-22T13:24:27Z"
+  "updatedAt": "2026-12-24T14:32:16.475Z"
 };
