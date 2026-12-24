@@ -5,6 +5,7 @@
  * Content comes from site-config.js, i18n.js and updates/*.json, so it follows the owner's edits.
  * Usage: SITE_URL=https://... node .github/scripts/build_seo.mjs   (run from the site root)
  */
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -174,5 +175,9 @@ ${groups.flatMap(f => Object.keys(LANGS).map(l => `<url><loc>${SITE + f(l)}</loc
 `);
 // Crawlers only read robots.txt at the root of a domain, so this one matters once a custom domain is set.
 out.set("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
+// Browsers keep files for a while. A new address for each changed script or style stops a new page from running an old script.
+const stamped = html => html.replace(/(<(?:script|link)\b[^>]*\b(?:src|href)=")(assets\/[\w./-]+\.(?:js|css))"/g,
+  (m, tag, f) => `${tag}${f}?v=${createHash("sha256").update(fs.readFileSync(f)).digest("hex").slice(0, 10)}"`);
+for (const [f, body] of out) if (f.endsWith(".html")) out.set(f, stamped(body));
 for (const [f, body] of out) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, body); }
 console.log(`${out.size} files written for ${SITE}`);
