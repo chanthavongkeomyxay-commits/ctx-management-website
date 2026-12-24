@@ -317,6 +317,10 @@ function init(api) {
     if (k === "more") return loadMore();
     a.disabled = true; act(k, a.dataset.id).finally(() => a.disabled = false);
   });
+  // Built here, not in index.html: a browser may still hold an older copy of the page next to this file.
+  if (!$("#allReviewsModal")) $("#reviewModal").insertAdjacentHTML("beforebegin", `<div class="modal" id="allReviewsModal" role="dialog" aria-modal="true" aria-labelledby="rvAllTitle"><div class="sheet all-reviews">
+    <button class="icon-btn close" data-close aria-label="Close">✕</button><h3 id="rvAllTitle"></h3><div class="fchips" id="rvLikedAll"></div>
+    <div class="rv-list" id="rvList"></div><button type="button" class="sbtn rv-more" id="rvMore" data-i18n="rvMoreBtn" hidden></button></div></div>`);
   $("#rvMore").addEventListener("click", loadMore);
   $("#reviewForm").addEventListener("submit", submit);
   $("#rvOwner").addEventListener("submit", async e => {
