@@ -24,7 +24,10 @@ service cloud.firestore {
         && d.createdAt == request.time;
     }
     match /inbox/{id} {
-      allow create: if validReview(request.resource.data);
+      // No links, to keep spam out. LINK in assets/js/reviews.js must stay the same.
+      allow create: if validReview(request.resource.data)
+        && !request.resource.data.text.matches('(?is).*(https?://|www[.]).*')
+        && !request.resource.data.name.matches('(?is).*(https?://|www[.]).*');
       allow read, delete: if isOwner();
     }
     match /reviews/{id} {
