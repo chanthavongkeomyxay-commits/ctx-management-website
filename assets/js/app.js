@@ -27,7 +27,7 @@ const published = clone(window.SITE_CONFIG);
 const stamp = c => Date.parse(c?.updatedAt || 0) || 0;
 // Owner's unpublished edits win only while they are newer than what is published.
 function pickConfig(pub) {
-  try { const d = JSON.parse(localStorage.getItem(LS.draft)); if (d && d.products && stamp(d) > stamp(pub)) return d; } catch (e) {}
+  try { const d = JSON.parse(localStorage.getItem(LS.draft)); if (d && d.products && stamp(d) > stamp(pub)) { d.site.reviews = pub.site.reviews; return d; } } catch (e) {}
   localStorage.removeItem(LS.draft); return clone(pub);
 }
 let cfg = pickConfig(published);
@@ -171,7 +171,7 @@ function renderProducts() {
         <button class="edit-fab" data-edit="${esc(p.id)}">✏️ ${t("edit")}</button>${iconHtml(p)}</div>
       <div class="pbody">
         <div class="pcat">${esc(L(p.category))} · ${esc(p.platform)}</div>
-        <h3>${esc(L(p.name))}</h3>
+        <h3>${esc(L(p.name))}</h3>${reviews.badge(p.id)}
         <div class="ptag">${esc(L(p.tagline))}</div>
         <p class="desc">${esc(L(p.description))}</p>
         <div class="fchips">${(L(p.features) || []).slice(0, 4).map(f => `<span>${esc(f)}</span>`).join("")}</div>
@@ -179,7 +179,7 @@ function renderProducts() {
       </div>
     </article>`).join("") + `<button class="add-card" id="addCard">＋ ${t("addProduct")}</button>`;
 }
-function renderAll() { applyI18n(); applySite(); renderHero(); renderFilters(); renderProducts(); renderPlist(); }
+function renderAll() { applyI18n(); applySite(); renderHero(); renderFilters(); renderProducts(); renderPlist(); reviews.render(); }
 
 /* ---------------- detail modal ---------------- */
 function openDetail(id) {
@@ -194,7 +194,8 @@ function openDetail(id) {
         <div class="ptag" style="margin-top:8px">${esc(L(p.tagline))}</div>
         <p style="color:var(--muted);font-size:14px">${esc(L(p.description))}</p>
         <ul class="flist">${(L(p.features) || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-        ${dlBtn(p)}
+        ${reviews.badge(p.id)}
+        <div class="detail-actions">${dlBtn(p)}${isReleased(p) ? reviews.writeBtn(p.id) : ""}</div>
       </div></div>
     <div class="specs">
       <div>${t("platform")}<b>${esc(p.platform || "—")}</b></div><div>${t("version")}<b>${esc(p.version || "—")}</b></div>
@@ -301,7 +302,7 @@ $("#ownerBtn").addEventListener("click", () => {
   document.body.dataset.editing = "1"; refreshOwnerUI(); openDrawer("paneProducts");
 });
 $("#logoutBtn").addEventListener("click", () => {
-  isOwner = false; sessionStorage.removeItem("ctx-owner"); refreshOwnerUI(); closeDrawer(); toast(t("loggedOut"));
+  isOwner = false; sessionStorage.removeItem("ctx-owner"); reviews.signOut(); refreshOwnerUI(); closeDrawer(); toast(t("loggedOut"));
 });
 $("#exitEdit").addEventListener("click", () => { document.body.dataset.editing = "0"; refreshOwnerUI(); closeDrawer(); });
 $("#savePw").addEventListener("click", () => {
@@ -448,6 +449,7 @@ $("#importCfg").addEventListener("change", e => {
   file.text().then(txt => {
     const json = txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1);
     const c = JSON.parse(json); if (!c.products || !c.site) throw 0;
+    c.site.reviews = c.site.reviews || published.site.reviews;
     cfg = c; saveDraft(); renderAll(); refreshOwnerUI(); toast(t("imported"));
   }).catch(() => toast("✕")); e.target.value = "";
 });
@@ -519,6 +521,10 @@ async function loadFreshConfig() {
   } catch (e) {}
 }
 
+const reviews = window.CTXReviews.init({
+  cfg: () => cfg, lang: () => lang, t, L, esc, toast, openModal, closeModals, colorVars, iconHtml, isReleased,
+  refresh: () => { renderProducts(); reviews.render(); },
+});
 applyTheme(); renderAll(); refreshOwnerUI();
 loadFreshConfig().then(loadUpdates);
 })();

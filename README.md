@@ -19,6 +19,15 @@
 ## 修改网站内容
 登记后在设置模式里修改 → 设置 → 发布 / 安全 → **导出配置文件** → **上传到 GitHub** → 把下载的 `site-config.js` 拖进去 → Commit。1–2 分钟后网站更新。
 
+## 客户评价（星级 + 评论）
+评价保存在 Firebase Firestore（免费版即可）。没有填写下面的配置时，访客看不到评价区。
+1. 新建一个 **单独的** Firebase 项目（不要用 App 正在使用的项目，否则会覆盖它的安全规则），创建 Firestore 数据库（Production mode）。
+2. Authentication → 启用 Email/Password → 添加业主账号。**先建账号，再发布规则。**
+3. Firestore → Rules：粘贴 `firebase/firestore.rules`，把 `OWNER_EMAIL` 换成业主邮箱，点 Publish。
+4. 在 `site-config.js` 的 `site` 里加上 `"reviews": { "projectId": "...", "apiKey": "..." }`（Firebase 网页应用配置里的值，可以公开）。
+
+新评价先进入「设置 → 客户评价 → 待审核」，业主批准后才公开。「总结」里有每款软件的得分、满意 / 不满意的原因，以及每日、每月、每年的评价数量。
+
 ## 搜索引擎（Google / Bing）
 每次部署时 `.github/scripts/build_seo.mjs` 会自动生成：各语言首页（`/`、`/en/`、`/th/`、`/lo/`）、每款软件的独立页面（`/apps/<软件id>/`）和 `sitemap.xml`。内容来自 `site-config.js`，不需要手动修改。
 - 别名 / 缩写：`site-config.js` 里的 `aliases`（网站和每款软件各有一个）。
@@ -29,6 +38,7 @@
 - `assets/js/site-config.js` 网站内容（软件名称、介绍、颜色、照片、业主账号）
 - `assets/js/i18n.js` 界面文字（中文 / English / ไทย / ລາວ）
 - `assets/js/app.js` 网站功能
+- `assets/js/reviews.js` 客户评价；`firebase/firestore.rules` 评价数据库的安全规则
 - `updates/*.json` 各软件最新版本信息（发布新版本时自动更新）
 - `downloads/` 首个版本的安装包
 - `.github/workflows/deploy.yml` 自动部署和版本更新
