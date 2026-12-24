@@ -11,8 +11,8 @@ import vm from "node:vm";
 
 const read = f => fs.readFileSync(f, "utf8");
 const ctx = vm.createContext({ window: {} });
-for (const f of ["assets/js/site-config.js", "assets/js/companions.js", "assets/js/i18n.js"]) vm.runInContext(read(f), ctx);
-const { SITE_CONFIG: cfg, CTX_COMPANIONS: COMPANIONS = {}, I18N } = ctx.window;
+for (const f of ["assets/js/site-config.js", "assets/js/companions.js", "assets/js/screenshots.js", "assets/js/i18n.js"]) vm.runInContext(read(f), ctx);
+const { SITE_CONFIG: cfg, CTX_COMPANIONS: COMPANIONS = {}, CTX_SCREENSHOTS: SHOTS = {}, I18N } = ctx.window;
 const site = cfg.site;
 
 const SITE = (process.env.SITE_URL || "https://chanthavongkeomyxay-commits.github.io/ctx-management-website")
@@ -103,6 +103,7 @@ function homePage(l) {
 
 /* ---------- app pages ---------- */
 function appPage(l, p) {
+  const shots = SHOTS[p.id] || [];
   const name = L(p.name, l), category = L(p.category, l), desc = L(p.description, l);
   const pathFor = x => appPath(x, p);
   const aliases = [p, ...p.companions].flatMap(x => x.aliases || []);
@@ -114,6 +115,7 @@ function appPage(l, p) {
     operatingSystem: p.requirements || p.platform,
     applicationCategory: { finance: "FinanceApplication", inventory: "BusinessApplication", restaurant: "BusinessApplication" }[p.kind] || "UtilitiesApplication",
     publisher,
+    ...(shots.length ? { screenshot: shots.map(s => abs(`${s.src}.webp`)) } : {}),
     ...(dl ? { softwareVersion: p.version, downloadUrl: abs(dl) } : {}),
   };
   const theme = site.appearance?.theme === "light" ? "light" : "dark";
@@ -140,6 +142,7 @@ function appPage(l, p) {
   <p class="lead">${esc(desc)}</p>
   <div class="actions">${dl ? `<a class="dl" href="${esc(dl)}">⬇ ${esc(t(l, "download"))}</a>` : `<span class="dl" aria-disabled="true">${esc(t(l, "comingSoon"))}</span>`}
     <a class="btn ghost" href="${home}#software">${esc(t(l, "navProducts"))}</a></div>
+  ${shots.length ? `<section class="shots-block"><h2>${esc(t(l, "screenshots"))}</h2><div class="shots">${shots.map(s => `<a href="${esc(s.src)}.webp"><img src="${esc(s.src)}-small.webp" alt="${esc(L(s.alt, l))}" width="480" height="853" loading="lazy"></a>`).join("")}</div></section>` : ""}
   <ul class="flist">${list(p.features, l).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
   <div class="specs">${specs.map(([k, v]) => `<div>${esc(t(l, k))}<b>${esc(v || "—")}</b></div>`).join("")}</div>
   ${p.companions.map(c => { const cdl = safeUrl(c.downloadUrl); return `<section class="comp-detail">
@@ -152,7 +155,7 @@ function appPage(l, p) {
   ${aliases.length ? `<p class="aka">${esc(t(l, "akaL"))}: ${esc(aliases.join(", "))}</p>` : ""}
 </main>
 <footer>${footLinks(l, pathFor)}</footer>
-</body>
+${shots.length ? `<script src="assets/js/gallery.js"></script>\n` : ""}</body>
 </html>
 `;
 }

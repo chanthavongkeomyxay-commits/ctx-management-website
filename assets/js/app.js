@@ -147,6 +147,11 @@ const compDetail = p => companions(p).map(c => `<section class="comp-detail">
   <div class="specs"><div>${t("platform")}<b>${esc(c.platform)}</b></div><div>${t("version")}<b>${esc(c.version || "—")}</b></div><div>${t("size")}<b>${esc(c.size || "—")}</b></div><div>${t("requirements")}<b>${esc(c.requirements || "—")}</b></div></div>
   ${c.sha256 ? `<div class="hash"><b>${t("sha")}</b><br>${esc(c.sha256)}</div>` : ""}</section>`).join("");
 
+/* ---------------- screenshots (see screenshots.js; gallery.js opens them full screen) ---------------- */
+const SHOTS = window.CTX_SCREENSHOTS || {};
+const shotStrip = p => SHOTS[p.id]?.length ? `<div class="shots" data-stop>${SHOTS[p.id].map(s => `<a href="${esc(s.src)}.webp"><img src="${esc(s.src)}-small.webp" alt="${esc(L(s.alt))}" width="480" height="853" loading="lazy"></a>`).join("")}</div>` : "";
+const shotBlock = p => shotStrip(p) && `<section class="shots-block"><h4>${t("screenshots")}</h4>${shotStrip(p)}</section>`;
+
 /* ---------------- rendering ---------------- */
 function applyI18n() {
   document.documentElement.lang = { zh: "zh-CN", en: "en", th: "th", lo: "lo" }[lang];
@@ -189,6 +194,7 @@ function renderProducts() {
         <h3>${esc(L(p.name))}</h3>${reviews.badge(p.id)}
         <div class="ptag">${esc(L(p.tagline))}</div>
         <p class="desc">${esc(L(p.description))}</p>
+        ${shotStrip(p)}
         <div class="fchips">${(L(p.features) || []).slice(0, 4).map(f => `<span>${esc(f)}</span>`).join("")}</div>
         <div class="pfoot"><span class="meta">${companions(p).length ? `<b>${esc(p.platform)}</b> · ` : ""}${p.version ? `${t("version")} <b>${esc(p.version)}</b>` : ""}${p.size ? ` · ${esc(p.size)}` : ""}</span>${dlBtn(p)}</div>${compStrip(p)}
       </div>
@@ -212,6 +218,7 @@ function openDetail(id) {
         ${reviews.badge(p.id)}
         <div class="detail-actions">${dlBtn(p)}${isReleased(p) ? reviews.writeBtn(p.id) : ""}</div>
       </div></div>
+    ${shotBlock(p)}
     <div class="specs">
       <div>${t("platform")}<b>${esc(p.platform || "—")}</b></div><div>${t("version")}<b>${esc(p.version || "—")}</b></div>
       <div>${t("size")}<b>${esc(p.size || "—")}</b></div><div>${t("requirements")}<b>${esc(p.requirements || "—")}</b></div>
@@ -483,7 +490,7 @@ $("#products").addEventListener("click", e => {
   if (e.target.closest("#addCard")) return openEditor(null);
   const c = e.target.closest(".pcard"); if (c) openDetail(c.dataset.id);
 });
-$("#products").addEventListener("keydown", e => { const c = e.target.closest(".pcard"); if (c && e.key === "Enter") openDetail(c.dataset.id); });
+$("#products").addEventListener("keydown", e => { if (e.target.closest("[data-stop]")) return; const c = e.target.closest(".pcard"); if (c && e.key === "Enter") openDetail(c.dataset.id); });
 $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-filter]"); if (b) { filter = b.dataset.filter; renderFilters(); renderProducts(); } });
 $("#plist").addEventListener("click", e => {
   const ed = e.target.closest("[data-edit]"); if (ed) return openEditor(ed.dataset.edit);
