@@ -1,6 +1,7 @@
 /* Customer reviews: the app, stars, what the customer likes and dislikes, and a comment.
  * Stored in Firebase Firestore through its REST API (rules: firebase/firestore.rules).
- *   inbox -> new reviews, readable only by the owner;  reviews -> approved, public;  stats -> totals per app.
+ *   reviews -> public at once;  inbox -> reviews the rules do not let straight through (for example with links),
+ *   readable only by the owner, who can approve or delete them.
  * The owner panel also sums everything up: score per app, satisfied / not satisfied, reviews per day, month and year.
  * Turned on by site.reviews = { projectId, apiKey } in site-config.js. Without it nothing is shown to visitors.
  */
@@ -12,8 +13,8 @@ const TAGS = { easy: "👌", design: "🎨", speed: "⚡", features: "🧰", rel
 const BAD = { hard: "😵", ugly: "🖼️", slow: "🐢", missing: "🧩", bugs: "🐞", nolang: "🗣️" };
 const HAPPY = 4; // 4 and 5 stars count as satisfied, 1 to 3 as not satisfied
 const MAX_ALL = 5000;
-const PAGE = 20, CACHE = "ctx-reviews-cache", CACHE_MS = 5 * 60e3, AUTH = "ctx-reviews-auth", MINE = "ctx-my-reviews";
-let ui, items = [], stats = {}, more = false, status = "idle", app = "all", loadedFor = "";
+const PAGE = 20, MAX_PUBLIC = 300, CACHE = "ctx-reviews-cache", CACHE_MS = 5 * 60e3, AUTH = "ctx-reviews-auth", MINE = "ctx-my-reviews";
+let ui, items = [], shown = PAGE, status = "idle", app = "all", loadedFor = "";
 let auth = null, inbox = null, ownerView = "summary";
 let all = null, sumApp = "all", period = "day", expanded = {};
 try { auth = JSON.parse(sessionStorage.getItem(AUTH)); } catch (e) {}
@@ -38,9 +39,8 @@ const enc = v => Array.isArray(v) ? { arrayValue: { values: v.map(enc) } } : typ
 const encDoc = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, enc(v)]));
 const dec = v => "integerValue" in v ? +v.integerValue : "arrayValue" in v ? (v.arrayValue.values || []).map(dec) : v.stringValue ?? v.timestampValue ?? "";
 const decDoc = d => ({ id: d.name.split("/").pop(), ...Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, dec(v)])) });
-async function query(collection, { limit, after, token, ordered = true }) {
-  const q = { from: [{ collectionId: collection }], limit };
-  if (ordered) q.orderBy = [{ field: { fieldPath: "createdAt" }, direction: "DESCENDING" }];
+async function query(collection, { limit, after, token }) {
+  const q = { from: [{ collectionId: collection }], limit, orderBy: [{ field: { fieldPath: "createdAt" }, direction: "DESCENDING" }] };
   if (after) q.startAt = { values: [{ timestampValue: after }], before: false };
   return (await fs("runQuery", { structuredQuery: q }, token)).filter(x => x.document).map(x => decDoc(x.document));
 }
@@ -64,28 +64,23 @@ async function ownerToken() {
 async function load() {
   loadedFor = conf().projectId;
   const hit = readJson(sessionStorage, CACHE);
-  if (hit && hit.project === loadedFor && Date.now() - hit.at < CACHE_MS) { ({ items, stats, more } = hit); status = "ready"; return ui.refresh(); }
+  if (hit && hit.project === loadedFor && Date.now() - hit.at < CACHE_MS) { items = hit.items; status = "ready"; return ui.refresh(); }
   status = "loading";
   try {
-    const [list, totals] = await Promise.all([query("reviews", { limit: PAGE }), query("stats", { limit: 100, ordered: false })]);
-    items = list; more = list.length === PAGE; stats = Object.fromEntries(totals.map(s => [s.id, s]));
-    sessionStorage.setItem(CACHE, JSON.stringify({ project: loadedFor, at: Date.now(), items, stats, more }));
+    items = await query("reviews", { limit: MAX_PUBLIC });
+    sessionStorage.setItem(CACHE, JSON.stringify({ project: loadedFor, at: Date.now(), items }));
     status = "ready";
   } catch (e) { status = "error"; }
   ui.refresh();
 }
-async function loadMore() {
-  try {
-    const list = await query("reviews", { limit: PAGE, after: items[items.length - 1].createdAt });
-    items = items.concat(list); more = list.length === PAGE; render();
-  } catch (e) { ui.toast(ui.t("rvLoadFail")); }
-}
+function loadMore() { shown += PAGE; render(); }
+/* Scores come from the newest MAX_PUBLIC public reviews. */
 function totals(id) {
   const out = { n: 0, sum: 0, s: [0, 0, 0, 0, 0, 0], likes: {} };
-  for (const st of id === "all" ? products().map(p => stats[p.id]) : [stats[id]]) {
-    if (!st) continue;
-    for (let i = 1; i <= 5; i++) { const c = st["s" + i] || 0; out.s[i] += c; out.n += c; out.sum += c * i; }
-    for (const k in TAGS) out.likes[k] = (out.likes[k] || 0) + (st["l_" + k] || 0);
+  for (const r of items) {
+    if (id === "all" ? !product(r.app) : r.app !== id) continue;
+    out.s[r.stars]++; out.n++; out.sum += r.stars;
+    for (const k of r.likes || []) if (TAGS[k]) out.likes[k] = (out.likes[k] || 0) + 1;
   }
   out.avg = out.n ? out.sum / out.n : 0;
   return out;
@@ -126,9 +121,9 @@ function render() {
     ${liked.length ? `<h3>${t("rvLiked")}</h3><div class="fchips">${liked.map(([k, n]) => `<span>${TAGS[k]} ${t("rvL_" + k)} · ${n}</span>`).join("")}</div>` : ""}
     <button type="button" class="sbtn pri big" data-review="${app === "all" ? "" : esc(app)}">★ ${t("rvWrite")}</button>`;
   const list = items.filter(r => app === "all" ? product(r.app) : r.app === app);
-  $("#rvList").innerHTML = list.map(r => card(r)).join("")
+  $("#rvList").innerHTML = list.slice(0, shown).map(r => card(r)).join("")
     || `<div class="rv-empty">${t({ error: "rvLoadFail", ready: "rvEmpty" }[status] || "rvLoading")}</div>`;
-  $("#rvMore").hidden = !more;
+  $("#rvMore").hidden = list.length <= shown;
 }
 
 /* ---------------- write a review ---------------- */
@@ -160,13 +155,19 @@ async function submit(e) {
   btn.disabled = true;
   try {
     // The hidden field is only ever filled by bots: act as if it worked and send nothing.
-    if (!d.get("website")) await fs("commit", { writes: [{
-      update: { name: `${root()}/inbox/${newId()}`, fields: encDoc({ app: id, stars, likes: d.getAll("likes"), dislikes: d.getAll("dislikes"), text: d.get("text").trim(), name: d.get("name").trim(), lang: ui.lang() }) },
+    let live = true;
+    const send = to => fs("commit", { writes: [{
+      update: { name: `${root()}/${to}/${newId()}`, fields: encDoc({ app: id, stars, likes: d.getAll("likes"), dislikes: d.getAll("dislikes"), text: d.get("text").trim(), name: d.get("name").trim(), lang: ui.lang() }) },
       updateTransforms: [{ fieldPath: "createdAt", setToServerValue: "REQUEST_TIME" }],
       currentDocument: { exists: false },
     }] });
+    if (!d.get("website")) {
+      // Refused by the rules for direct publishing: leave it for the owner to check instead.
+      try { await send("reviews"); } catch (x) { if (x.status !== 403) throw x; live = false; await send("inbox"); }
+    }
     localStorage.setItem(MINE, JSON.stringify({ ...mine, [id]: Date.now() }));
-    e.target.innerHTML = `<div class="rv-thanks"><div>🎉</div><h3>${t("rvThanks")}</h3><p class="sub">${t("rvThanksSub")}</p><button type="button" class="sbtn pri" data-close>${t("rvClose")}</button></div>`;
+    e.target.innerHTML = `<div class="rv-thanks"><div>🎉</div><h3>${t("rvThanks")}</h3><p class="sub">${t(live ? "rvThanksLive" : "rvThanksSub")}</p><button type="button" class="sbtn pri" data-close>${t("rvClose")}</button></div>`;
+    if (live) { app = "all"; shown = PAGE; sessionStorage.removeItem(CACHE); load(); }
   } catch (x) { err.textContent = t("rvSendFail"); btn.disabled = false; }
 }
 
@@ -189,7 +190,7 @@ function renderOwner() {
   el.innerHTML = `<div class="seg rv-views"><button data-rv-view="summary" class="${ownerView === "summary" ? "active" : ""}">${t("rvSummaryTab")}</button><button data-rv-view="inbox" class="${ownerView === "inbox" ? "active" : ""}">${t("rvPending")} (${inbox.list.length}${inbox.list.length === 100 ? "+" : ""})</button><button data-rv-view="live" class="${ownerView === "live" ? "active" : ""}">${t("rvLive")}</button></div>
     ${ownerView === "summary" ? summaryHtml() : `${ownerView === "inbox" ? `<div class="note">${t("rvOwnerHint")}</div>` : ""}<div class="rv-owner-list">${list.map(r => card(r, `<div class="formbtns">${ownerView === "inbox" ? btn("reject", r, "danger") + btn("approve", r, "pri") : btn("remove", r, "danger")}</div>`)).join("")
       || `<div class="rv-empty">${t(ownerView === "inbox" ? { error: "rvLoadFail", loading: "rvLoading" }[inbox.state] || "rvNoPending" : "rvEmpty")}</div>`}</div>`}
-    <div class="formbtns">${ownerView === "live" && more ? `<button class="sbtn" data-rv-act="more">${t("rvMoreBtn")}</button>` : ""}<button class="sbtn" data-rv-act="reload">↻ ${t("rvReload")}</button><button class="sbtn" data-rv-act="signout">${t("logout")}</button></div>`;
+    <div class="formbtns"><button class="sbtn" data-rv-act="reload">↻ ${t("rvReload")}</button><button class="sbtn" data-rv-act="signout">${t("logout")}</button></div>`;
 }
 function ownerFail(e) {
   // 400 comes from a refresh token that is no longer valid.
@@ -265,17 +266,15 @@ function summaryHtml() {
     <div class="seg">${["day", "month", "year"].map(k => `<button data-rv-period="${k}" class="${k === period ? "active" : ""}">${t("rvBy_" + k)}</button>`).join("")}</div>
     <table class="rv-periods"><tbody>${rows.map(r => `<tr><th scope="row">${esc(r.label)}</th><td><i style="width:${r.n / max * 100}%"></i></td><td>${r.n}</td></tr>`).join("")}</tbody></table>`;
 }
-const change = (r, by) => ({ transform: { document: `${root()}/stats/${r.app}`, fieldTransforms: ["s" + r.stars, ...(r.likes || []).map(k => "l_" + k), ...(r.dislikes || []).map(k => "d_" + k)].map(f => ({ fieldPath: f, increment: { integerValue: String(by) } })) } });
 async function act(kind, id) {
   const name = c => `${root()}/${c}/${id}`, gone = c => ({ delete: name(c), currentDocument: { exists: true } });
   const r = (kind === "remove" ? items : inbox.list).find(x => x.id === id); if (!r) return;
   if (kind !== "approve" && !confirm(ui.t("rvConfirmDel"))) return;
   const { id: _, createdAt, ...rest } = r;
-  // Moving a review and changing the totals is one commit, so they cannot drift apart.
   const writes = {
-    approve: () => [{ update: { name: name("reviews"), fields: { ...encDoc(rest), createdAt: { timestampValue: createdAt } } }, currentDocument: { exists: false } }, gone("inbox"), change(r, 1)],
+    approve: () => [{ update: { name: name("reviews"), fields: { ...encDoc(rest), createdAt: { timestampValue: createdAt } } }, currentDocument: { exists: false } }, gone("inbox")],
     reject: () => [gone("inbox")],
-    remove: () => [gone("reviews"), change(r, -1)],
+    remove: () => [gone("reviews")],
   }[kind]();
   try { await fs("commit", { writes }, await ownerToken()); }
   catch (e) { return ownerFail(e); }
@@ -299,7 +298,6 @@ function init(api) {
     const k = a.dataset.rvAct;
     if (k === "signout") return signOut();
     if (k === "reload") { inbox = all = null; sessionStorage.removeItem(CACHE); return load(); }
-    if (k === "more") return loadMore();
     a.disabled = true; act(k, a.dataset.id).finally(() => a.disabled = false);
   });
   $("#rvMore").addEventListener("click", loadMore);

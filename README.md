@@ -26,7 +26,7 @@
 3. Firestore → Rules：粘贴 `firebase/firestore.rules`，把 `OWNER_EMAIL` 换成业主邮箱，点 Publish。
 4. 在 `site-config.js` 的 `site` 里加上 `"reviews": { "projectId": "...", "apiKey": "..." }`（Firebase 网页应用配置里的值，可以公开）。
 
-新评价先进入「设置 → 客户评价 → 待审核」，业主批准后才公开。「总结」里有每款软件的得分、满意 / 不满意的原因，以及每日、每月、每年的评价数量。
+新评价会立即公开；含有链接的评价先进入「设置 → 客户评价 → 待审核」，业主批准后才公开。不合适的评价可以在那里删除。（如果规则里没有 `reviews` 的 `allow create`，所有评价都会先进入待审核。）「总结」里有每款软件的得分、满意 / 不满意的原因，以及每日、每月、每年的评价数量。
 
 ## 搜索引擎（Google / Bing）
 每次部署时 `.github/scripts/build_seo.mjs` 会自动生成：各语言首页（`/`、`/en/`、`/th/`、`/lo/`）、每款软件的独立页面（`/apps/<软件id>/`）和 `sitemap.xml`。内容来自 `site-config.js`，不需要手动修改。

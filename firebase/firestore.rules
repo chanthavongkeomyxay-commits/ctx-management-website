@@ -1,9 +1,8 @@
 rules_version = '2';
 // Reviews for the CTX download site. Paste into Firebase console > Firestore > Rules.
 // Replace OWNER_EMAIL first, and create that user in Authentication BEFORE publishing the rules.
-//   inbox   : new reviews. Anyone may add a valid one, only the owner can read them.
-//   reviews : reviews the owner approved. Public.
-//   stats   : star, like and dislike totals per app. Public.
+//   reviews : public. Anyone may add a valid one without links; only the owner can change or delete.
+//   inbox   : reviews with links. Anyone may add a valid one, only the owner can read, approve or delete.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner() {
@@ -23,16 +22,17 @@ service cloud.firestore {
         && d.lang in ['zh', 'en', 'th', 'lo']
         && d.createdAt == request.time;
     }
+    function hasLink(s) {
+      return s.matches('(?is).*(https?://|www[.]).*');
+    }
     match /inbox/{id} {
       allow create: if validReview(request.resource.data);
       allow read, delete: if isOwner();
     }
     match /reviews/{id} {
       allow read: if true;
-      allow write: if isOwner();
-    }
-    match /stats/{app} {
-      allow read: if true;
+      allow create: if validReview(request.resource.data)
+        && !hasLink(request.resource.data.text) && !hasLink(request.resource.data.name);
       allow write: if isOwner();
     }
   }
