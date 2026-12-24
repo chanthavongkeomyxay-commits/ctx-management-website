@@ -116,25 +116,29 @@ function render() {
     .map(([id, name]) => `<button class="chip ${id === app ? "active" : ""}" data-rv-app="${esc(id)}">${esc(name)}</button>`).join("");
   const x = totals(app);
   const liked = Object.entries(x.likes).filter(e => e[1]).sort((a, b) => b[1] - a[1]);
-  $("#rvSummary").innerHTML = `
-    <div class="rv-score"><b>${x.n ? x.avg.toFixed(1) : "–"}</b><div>${starBar(x.avg)}<small>${x.n} ${t("rvCount")}</small></div></div>
-    <div class="rv-bars">${[5, 4, 3, 2, 1].map(i => `<div><span>${i}★</span><i><u style="width:${x.n ? x.s[i] / x.n * 100 : 0}%"></u></i><span>${x.s[i]}</span></div>`).join("")}</div>
-    ${liked.length ? `<h3>${t("rvLiked")}</h3><div class="fchips">${liked.map(([k, n]) => `<span>${TAGS[k]} ${t("rvL_" + k)} · ${n}</span>`).join("")}</div>` : ""}
-    <button type="button" class="sbtn pri big" data-review="${app === "all" ? "" : esc(app)}">★ ${t("rvWrite")}</button>`;
   const list = items.filter(r => app === "all" ? product(r.app) : r.app === app);
-  $("#rvList").innerHTML = list.slice(0, shown).map(r => card(r)).join("")
-    || `<div class="rv-empty">${t({ error: "rvLoadFail", ready: "rvEmpty" }[status] || "rvLoading")}</div>`;
+  // The page stays short: scores and the newest review with words. The rest opens in #reviewsModal.
+  const latest = list.find(r => r.text) || list[0];
+  $("#rvSummary").innerHTML = `
+    <div class="rv-head"><div class="rv-score"><b>${x.n ? x.avg.toFixed(1) : "–"}</b><small>${x.n} ${t("rvCount")}</small></div>
+      <div class="rv-bars">${[5, 4, 3, 2, 1].map(i => `<div><span>${i}★</span><i><u style="width:${x.n ? x.s[i] / x.n * 100 : 0}%"></u></i><span>${x.s[i]}</span></div>`).join("")}</div></div>
+    <div class="rv-rate"><div>${[1, 2, 3, 4, 5].map(i => `<button type="button" data-review="${app === "all" ? "" : esc(app)}" data-stars="${i}" aria-label="${i} / 5">☆</button>`).join("")}</div><span>${t("rvRate")}</span></div>
+    ${latest ? `<h3>${t("rvLatest")}</h3>${card(latest)}<button type="button" class="sbtn" data-rv-all>${t("rvAll")} (${list.length}) ›</button>`
+      : `<div class="rv-empty">${t({ error: "rvLoadFail", ready: "rvEmpty" }[status] || "rvLoading")}</div>`}`;
+  $("#rvAllTitle").textContent = `${app === "all" ? t("navReviews") : L(product(app).name)} (${list.length})`;
+  $("#rvLiked").innerHTML = liked.length ? `<b>${t("rvLiked")}</b><div class="fchips">${liked.map(([k, n]) => `<span>${TAGS[k]} ${t("rvL_" + k)} · ${n}</span>`).join("")}</div>` : "";
+  $("#rvList").innerHTML = list.slice(0, shown).map(r => card(r)).join("");
   $("#rvMore").hidden = list.length <= shown;
 }
 
 /* ---------------- write a review ---------------- */
-function openForm(id) {
+function openForm(id, stars) {
   const { t, esc, L } = ui;
   const list = products().filter(ui.isReleased), opts = list.length ? list : products();
   $("#reviewForm").innerHTML = `
     <h3 id="rvFormTitle">${t("rvWrite")}</h3><p class="sub">${t("rvFormSub")}</p>
     <fieldset><legend class="f">${t("rvApp")}</legend><div class="apppick">${opts.map(p => `<label style="${ui.colorVars(p)}"><input type="radio" name="app" value="${esc(p.id)}" ${p.id === id ? "checked" : ""}><span>${ui.iconHtml(p, "rv-icon")}<b>${esc(L(p.name))}</b><small>${esc(L(p.category))}</small></span></label>`).join("")}</div></fieldset>
-    <fieldset><legend class="f">${t("rvStars")}</legend><div class="starpick">${[1, 2, 3, 4, 5].map(i => `<label><input type="radio" name="stars" value="${i}" aria-label="${i} / 5">★</label>`).join("")}</div></fieldset>
+    <fieldset><legend class="f">${t("rvStars")}</legend><div class="starpick">${[1, 2, 3, 4, 5].map(i => `<label><input type="radio" name="stars" value="${i}" ${i === stars ? "checked" : ""} aria-label="${i} / 5">★</label>`).join("")}</div></fieldset>
     <fieldset><legend class="f">${t("rvLikes")}</legend><div class="likepick">${Object.keys(TAGS).map(k => `<label><input type="checkbox" name="likes" value="${k}"><span>${TAGS[k]} ${t("rvL_" + k)}</span></label>`).join("")}</div></fieldset>
     <fieldset><legend class="f">${t("rvDislikes")}</legend><div class="likepick bad">${Object.keys(BAD).map(k => `<label><input type="checkbox" name="dislikes" value="${k}"><span>${BAD[k]} ${t("rvD_" + k)}</span></label>`).join("")}</div></fieldset>
     <label class="f" for="rvText">${t("rvText")}</label><textarea class="in" id="rvText" name="text" maxlength="1000" placeholder="${esc(t("rvTextPh"))}"></textarea>
@@ -290,7 +294,8 @@ async function act(kind, id) {
 function init(api) {
   ui = api;
   document.addEventListener("click", e => {
-    const w = e.target.closest("[data-review]"); if (w) return openForm(w.dataset.review);
+    const w = e.target.closest("[data-review]"); if (w) return openForm(w.dataset.review, +w.dataset.stars);
+    if (e.target.closest("[data-rv-all]")) { shown = PAGE; render(); return ui.openModal("#reviewsModal"); }
     const f = e.target.closest("[data-rv-app]"); if (f) { app = f.dataset.rvApp; return render(); }
     const v = e.target.closest("[data-rv-view]"); if (v) { afterLogin = ""; ownerView = v.dataset.rvView; return renderOwner(); }
     const s = e.target.closest("[data-rv-sum]"); if (s) { sumApp = s.dataset.rvSum; expanded = {}; return renderOwner(); }
