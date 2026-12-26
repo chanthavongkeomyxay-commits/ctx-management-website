@@ -71,11 +71,11 @@ window.SITE_CONFIG = {
       "color1": "#10b981",
       "color2": "#06b6d4",
       "platform": "Android",
-      "version": "3.5",
+      "version": "3.6",
       "size": "4.0 MB",
       "status": "released",
-      "downloadUrl": "downloads/my-money-reset-3.5.apk",
-      "sha256": "68e989105da652892b6e67887b230ecc9056c366bc6ef25f4b0408d0a25ff5ab",
+      "downloadUrl": "downloads/my-money-reset-3.6.apk",
+      "sha256": "65ba62a377551d9c8243a5ea1455b3946d68dad5d5baae026008829eeb392067",
       "requirements": "Android 6.0+",
       "name": {
         "zh": "My Money Reset",
@@ -90,10 +90,10 @@ window.SITE_CONFIG = {
         "lo": "ການເງິນສ່ວນຕົວ"
       },
       "tagline": {
-        "zh": "3.5 圣诞新年主题，更新更轻松。",
-        "en": "Version 3.5: a Christmas look and easier updates.",
-        "th": "3.5 ต้อนรับคริสต์มาสและปีใหม่ อัปเดตง่ายขึ้น",
-        "lo": "3.5 ຕ້ອນຮັບຄຣິດສະມາດ ແລະ ປີໃໝ່ ອັບເດດງ່າຍຂຶ້ນ"
+        "zh": "3.6 正式版，带圣诞新年主题。",
+        "en": "Version 3.6: the final release, with a Christmas look.",
+        "th": "3.6 เวอร์ชันตัวจริง พร้อมธีมคริสต์มาสและปีใหม่",
+        "lo": "3.6 ເວີຊັນຕົວຈິງ ພ້ອມທີມຄຣິດສະມາດ ແລະ ປີໃໝ່"
       },
       "description": {
         "th": "ปรับปรุงครั้งใหญ่จากเวอร์ชัน 2.7 ทั้งหน้าตา ความลื่นไหล และการดูแลข้อมูลของคุณ จัดการเงินส่วนตัวและร้านค้าได้ในแอปเดียว พร้อมกระเป๋าเงินแบบบัตรเครดิต เข้าสู่ระบบด้วย Google และซิงค์ข้อมูลขึ้นคลาวด์",
